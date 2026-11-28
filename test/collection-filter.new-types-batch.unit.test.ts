@@ -44,6 +44,18 @@ test('nome que normaliza para vazio usa o rótulo do inventário do servidor', (
   assert.equal(JSON.parse(matchKey('doe-sp', 'ATOS NORMATIVOS', '658/2026'))[2], 'NOME NAO IDENTIFICADO');
 });
 
+test('seção sem diferença de caixa: "Atos Normativos" do acervo casa "ATOS NORMATIVOS" da planilha; chaves do DOU não mudam', () => {
+  // Produção 2026-11-28: salvos=47 (DOU), sem_item_vivo=569 (DOE-SP), por causa da caixa da seção.
+  assert.equal(matchKey('doe-sp', 'ATOS NORMATIVOS', 'Comunicado'), matchKey('doe-sp', 'Atos Normativos', 'Comunicado'));
+  assert.equal(matchKey('doe-sp', ' atos  normativos ', 'Comunicado'), matchKey('doe-sp', 'Atos Normativos', 'Comunicado'));
+  const live = { id: 'x', source_code: 'doe-sp', section: 'Atos Normativos', normalized_type: 'COMUNICADO', sample_raw_type: 'Comunicado', act_name: 'Comunicado', occurrence_count: 159, requires_review: true };
+  const { matched, unmatched } = matchRows(parseSheet('fonte;secao;tipo;ocorrencias;modo;grupo\ndoe-sp;ATOS NORMATIVOS;Comunicado;159;KEEP_IF_TAX_TERM;g\n').rows, [live]);
+  assert.deepEqual([matched.length, unmatched.length], [1, 0]);
+  // Retomada: a chave de um tipo do DOU já salvo continua idêntica ao formato anterior.
+  assert.equal(matchKey('dou', 'DO3', 'Extratos de Contratos'), JSON.stringify(['dou', 'DO3', JSON.parse(matchKey('dou', 'DO3', 'Extratos de Contratos'))[2]]));
+  assert.equal(JSON.parse(matchKey('dou', 'DO1', 'Atos'))[1], 'DO1');
+});
+
 test('duplicatas: mesmo modo mantém a primeira; modos em conflito excluem todas', () => {
   const { rows } = parseSheet([HEADER, 'dou;DO3;Aviso;1;KEEP_ALWAYS;g', 'dou;DO3;AVISO;2;KEEP_ALWAYS;g',
     'dou;DO3;Edital;1;KEEP_ALWAYS;g', 'dou;DO3;edital;1;EXCLUDE_UNLESS_STRONG;g', 'dou;DO3;Unico;1;KEEP_ALWAYS;g'].join('\n'));

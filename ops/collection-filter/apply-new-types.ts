@@ -114,9 +114,19 @@ export function parseCsvText(text: string): string[][] {
   return rows;
 }
 
+/**
+ * Seção como o servidor a trata nas regras (upper(btrim()) em collection_filter_direct_set_rule e
+ * toUpperCase em validated()): o DOE-SP grava "Atos Normativos" no acervo e a planilha traz
+ * "ATOS NORMATIVOS". Comparar sem caixa (e com espaços colapsados) é a mesma identidade de regra.
+ * Seções já maiúsculas (DOU "DO1"/"DO3") ficam iguais, então as chaves de estado não mudam.
+ */
+export function sectionKey(section: string): string {
+  return section.trim().replace(/\s+/gu, ' ').toLocaleUpperCase('pt-BR');
+}
+
 export function matchKey(source: string, section: string, type: string): string {
   // Igual ao inventário do servidor: nome que normaliza para vazio vira este rótulo.
-  return JSON.stringify([source.trim(), section.trim(), normalizeCollectionFilterType(type) || 'NOME NAO IDENTIFICADO']);
+  return JSON.stringify([source.trim(), sectionKey(section), normalizeCollectionFilterType(type) || 'NOME NAO IDENTIFICADO']);
 }
 
 export function parseSheet(text: string): { rows: CsvRow[]; invalid: InvalidRow[] } {
@@ -169,7 +179,7 @@ export function dedupeRows(rows: CsvRow[]): { effective: CsvRow[]; duplicates: D
 
 export function liveKey(item: LiveItem): string {
   const normalized = item.normalized_type || normalizeCollectionFilterType(item.act_name || item.sample_raw_type) || 'NOME NAO IDENTIFICADO';
-  return JSON.stringify([item.source_code, (item.section ?? '').trim(), normalized]);
+  return JSON.stringify([item.source_code, sectionKey(item.section ?? ''), normalized]);
 }
 
 export function matchRows(effective: CsvRow[], items: LiveItem[]) {
