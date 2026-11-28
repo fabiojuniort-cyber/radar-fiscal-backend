@@ -5,6 +5,7 @@ import test from 'node:test';
 import {
   Kysely,
   PostgresDialect,
+  sql,
 } from 'kysely';
 import { Pool } from 'pg';
 
@@ -131,26 +132,48 @@ test(
       );
       assert.ok(staleAttempt.finished_at);
 
-      const secondAttempt =
-        await startCollectionAttempt(
-          db,
-          runId,
-          'recovery-worker',
-        );
-
-      assert.equal(secondAttempt.attemptNo, 2);
-
-      await finishCollectionAttempt(db, {
-        attemptId: secondAttempt.id,
-        outcome: {
+      const finishedAt = new Date('2026-11-28T15:03:04.522Z');
+      const startedAt = '2026-11-28T15:03:04.522022Z';
+      for (const [attemptNo, outcome] of [
+        [2, {
+          ok: false,
+          status: 'PROCESSING_FAILED',
+          durationMs: 0,
+          code: 'TEST_PROCESSING_FAILED',
+          message: 'Synthetic processing failure',
+          retryable: true,
+        }],
+        [3, {
           ok: true,
           status: 'SUCCESS',
-          durationMs: 1,
-          result: {
-            publications: [],
-          },
-        },
-      });
+          durationMs: 0,
+          result: { publications: [] },
+        }],
+      ] as const) {
+        const attempt = await startCollectionAttempt(db, runId, 'recovery-worker');
+        assert.equal(attempt.attemptNo, attemptNo);
+
+        await db
+          .updateTable('collection_attempts')
+          .set({ started_at: sql<Date>`${startedAt}::timestamptz` })
+          .where('id', '=', attempt.id)
+          .execute();
+
+        const finished = await finishCollectionAttempt(db, {
+          attemptId: attempt.id,
+          runId,
+          workerId: 'recovery-worker',
+          outcome: outcome.ok ? { ...outcome, result: { publications: [] } } : outcome,
+        }, finishedAt);
+        assert.equal(finished, true);
+
+        const row = await db
+          .selectFrom('collection_attempts')
+          .select(sql<boolean>`finished_at = started_at`.as('keptFullPrecision'))
+          .where('id', '=', attempt.id)
+          .executeTakeFirstOrThrow();
+        assert.equal(row.keptFullPrecision, true);
+      }
 
       await finishCollectionRun(db, {
         runId,
@@ -175,6 +198,10 @@ test(
         },
         {
           attempt_no: 2,
+          status: 'PROCESSING_FAILED',
+        },
+        {
+          attempt_no: 3,
           status: 'SUCCESS',
         },
       ]);
