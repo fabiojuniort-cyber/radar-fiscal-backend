@@ -137,7 +137,7 @@ test(
       for (const [attemptNo, outcome] of [
         [2, {
           ok: false,
-          status: 'PROCESSING_FAILED',
+          status: 'PROCESSING_ERROR',
           durationMs: 0,
           code: 'TEST_PROCESSING_FAILED',
           message: 'Synthetic processing failure',
@@ -198,7 +198,7 @@ test(
         },
         {
           attempt_no: 2,
-          status: 'PROCESSING_FAILED',
+          status: 'PROCESSING_ERROR',
         },
         {
           attempt_no: 3,
