@@ -50,7 +50,7 @@ test('novos tipos em lote: plan e fase 1 salvam regras dos três modos sem apaga
       const sourceId = code === 'dou' ? dou : doe;
       const officialUrl = 'https://example.test/' + tag + '/' + label;
       const title = name + ' Nº 33/2026';
-      const metadata = code === 'dou' ? { dou: { section: 'DO3E', sourceActType: 'Aviso' } } : { section: 'ATOS NORMATIVOS', publicationType: 'Aviso' };
+      const metadata = code === 'dou' ? { dou: { section: 'DO3E', sourceActType: 'Aviso' } } : { section: 'Atos Normativos', publicationType: 'Aviso' } /* como o conector real (DOE_SP_SECTION) */;
       await owner.query("INSERT INTO publications(id,identity_hash,identity_strength,identity_basis,jurisdiction_level,act_type,title,published_on,primary_official_url) VALUES($1,$2,'STRONG','{}'::jsonb,'FEDERAL','AVISO',$3,'2026-10-09',$4)", [id, sha(id), title, officialUrl]);
       await owner.query('INSERT INTO publication_origins(publication_id,source_id,official_url,metadata) VALUES($1,$2,$3,$4::jsonb)', [id, sourceId, officialUrl, JSON.stringify(metadata)]);
       await owner.query('INSERT INTO publication_versions(publication_id,version_no,content_hash,content_text,is_current,source_metadata) VALUES($1,1,$2,$3,true,$4::jsonb)', [id, sha('body' + id), 'Contratacao administrativa de rotina.', JSON.stringify(metadata)]);
@@ -107,7 +107,8 @@ test('novos tipos em lote: plan e fase 1 salvam regras dos três modos sem apaga
     };
     const row = (name: string, mode: string, occ?: number) => {
       const item = sectionOf(name);
-      return [item.source_code, item.section, name, occ ?? item.occurrence_count, mode, 'g'].join(';');
+      // A planilha do Fábio traz a seção em maiúsculas ("ATOS NORMATIVOS"); o acervo guarda "Atos Normativos".
+      return [item.source_code, item.section.toLocaleUpperCase('pt-BR'), name, occ ?? item.occurrence_count, mode, 'g'].join(';');
     };
     const csvPath = path.join(dir, 'sheet.csv');
     await writeFile(csvPath, '﻿' + [

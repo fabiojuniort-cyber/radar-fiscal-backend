@@ -117,6 +117,37 @@ Feche o PowerShell. A senha some junto. Se quiser limpar antes:
 Remove-Item Env:ADMIN_PASSWORD
 ```
 
+## 7. Rodar de novo depois da correção do DOE-SP (28/11/2026)
+
+**O que aconteceu na primeira execução:** o resumo foi `salvos=47` (todos do DOU) e `sem_item_vivo=569` (quase todo o DOE-SP). Nenhuma publicação foi apagada.
+
+**A causa:** o acervo grava a seção do DOE-SP como `Atos Normativos`, e a planilha traz `ATOS NORMATIVOS`. A rotina comparava a seção diferenciando maiúsculas e minúsculas, então nenhum tipo do DOE-SP casou com a fila. Para o servidor as duas formas são a mesma seção, porque as regras são gravadas em maiúsculas. A correção faz a rotina comparar a seção sem diferenciar maiúsculas e minúsculas.
+
+**Para rodar de novo,** no mesmo computador e com a **mesma pasta `$OUT`** da primeira vez:
+
+```powershell
+cd $HOME\radar-fiscal-backend
+git fetch origin
+git checkout main
+git pull
+npm ci
+```
+
+Prepare a janela como na seção 2 (variáveis `$BASE`, `$CSV`, `$OUT`, e-mail e senha). Depois:
+
+```powershell
+npx tsx ops/collection-filter/apply-new-types.ts plan   --base-url $BASE --csv $CSV --out $OUT
+npx tsx ops/collection-filter/apply-new-types.ts phase1 --base-url $BASE --csv $CSV --out $OUT --dry-run --allow-divergences
+npx tsx ops/collection-filter/apply-new-types.ts phase1 --base-url $BASE --csv $CSV --out $OUT --allow-divergences
+```
+
+**O que esperar:**
+- **No `plan`:** as linhas do DOE-SP passam a aparecer como **combinadas**.
+- **Os 47 tipos do DOU já gravados** aparecem como `sem item vivo`. Isso é esperado: depois de gravados, eles saíram da fila de Novos tipos. Por isso os comandos usam `--allow-divergences`.
+- **Na `phase1`:** os 47 aparecem como `[skip] ... já salvo` e não são gravados de novo. Os tipos do DOE-SP que ainda estão na fila aparecem como `[saved]`.
+- **No fim:** de novo `nenhuma publicação foi apagada (rotina só usa /save)`.
+- **Tipos que continuarem como "sem item vivo"** não estão mais na fila aberta, ou porque já foram classificados ou porque o nome mudou. Eles estão listados em `$OUT\divergences.md`. A rotina não grava nada para eles.
+
 ## Observações técnicas
 
 - A rotina só chama `GET /new-types`, `POST /direct-rule/preview` e `POST /direct-rule/save`, um tipo por vez, sempre com uma prévia nova antes de salvar.
