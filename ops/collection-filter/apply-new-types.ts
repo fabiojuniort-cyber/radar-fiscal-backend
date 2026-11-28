@@ -363,6 +363,12 @@ export async function runPhase1(ctx: Ctx, opts: { dryRun: boolean }) {
   const pendingUnmatched = unmatched.filter((r) => !state.saved[r.key]);
   const dry: Array<Record<string, unknown>> = [];
   let saved = 0, skipped = 0, failed: string | null = null;
+  // Um tipo salvo sai da fila aberta do servidor (requires_review=false) assim que o
+  // inventário é recalculado; numa retomada ele aparece como "sem item vivo". O estado
+  // local é a fonte para "já salvo", com ou sem item vivo.
+  for (const r of unmatched) {
+    if (state.saved[r.key]) { skipped++; ctx.log(`[skip] ${r.source}/${state.saved[r.key]!.canonicalType} já salvo (fora da fila aberta)`); }
+  }
   // Estritamente sequencial: cada save incrementa a revisão da política, então
   // um preview novo precede cada save.
   for (const m of matched) {

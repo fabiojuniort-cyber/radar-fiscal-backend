@@ -138,6 +138,27 @@ test('fase 1: cobre os três modos (EXCLUDE incluído), preview antes de cada sa
   assert.equal(report.split('\r\n').filter((l) => l.includes('EXCLUDE_UNLESS_STRONG')).length, 2);
 });
 
+test('fase 1: tipo já salvo que saiu da fila aberta conta como já salvo na retomada (não como divergência)', async () => {
+  const posts: string[] = [];
+  let open = [item('A'), item('B')];
+  const client: ApiClient = {
+    get: async () => ({ inventory: { status: 'READY' }, items: open }),
+    post: async (p, body) => {
+      posts.push(p.split('/').pop() + ':' + (body as { canonicalType: string }).canonicalType);
+      return p.endsWith('/preview') ? prev(1) : { revision: 3, deletedCount: 0, historicalPurgeRequired: true };
+    },
+  };
+  const { ctx } = fakeCtx(client, HEADER + '\ndou;DO3;A;1;KEEP_ALWAYS;g\ndou;DO3;B;1;EXCLUDE_UNLESS_STRONG;g\n');
+  const first = await runPhase1(ctx, { dryRun: false });
+  assert.deepEqual([first.saved, first.skipped, first.exitCode], [2, 0, 0]);
+  // O servidor recalcula o inventário: os tipos salvos saem da fila aberta.
+  open = [];
+  posts.length = 0;
+  const again = await runPhase1(ctx, { dryRun: false });
+  assert.deepEqual([again.saved, again.skipped, again.unmatched, again.exitCode], [0, 2, 0, 0]);
+  assert.deepEqual(posts, []);
+});
+
 test('fase 1 --dry-run: só previews, para todos os modos', async () => {
   const posts: string[] = [];
   const client: ApiClient = {
