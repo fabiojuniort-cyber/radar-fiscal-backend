@@ -231,21 +231,21 @@ test(
         sourceId,
       );
 
-      const result = await runUntilTerminal(
-        db,
-        registry,
-        source.connector_key,
-        sourceId,
-      );
+      const context = { sourceId, runIds: [runId] };
 
-      return {
-        context: {
+      try {
+        const result = await runUntilTerminal(
+          db,
+          registry,
+          source.connector_key,
           sourceId,
-          runIds: [runId],
-        },
-        registry,
-        result,
-      };
+        );
+        return { context, registry, result };
+      } catch (error) {
+        // A failed scenario must not leave a run in the shared test queue.
+        await cleanupScenario(db, context);
+        throw error;
+      }
     }
 
     await t.test(
