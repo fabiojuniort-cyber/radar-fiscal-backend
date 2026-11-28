@@ -20,3 +20,10 @@ Cada campo começa em 1 e o ZIP expandido precisa admitir pelo menos o limite co
 A configuração fica em `sources.connector_config.douDownloadLimits`. A gravação usa o login SQL dedicado `radar_dou_limits_runtime`, as variáveis `DATABASE_DOU_LIMITS_URL`, `DB_DOU_LIMITS_PASSWORD` e `DOU_LIMITS_SIGNING_SECRET`, e a confirmação da role de plataforma no banco. A migration cria o login sem acesso de login. O app e o worker mantêm seus próprios papéis. A atualização, o nonce e o evento `DOU_DOWNLOAD_LIMITS_UPDATED` participam da mesma transação. O evento usa o UUID da fonte e só projeta os quatro campos inteiros.
 
 O workflow dedicado usa PG16 e PG18 descartáveis, com instalação limpa e upgrade da main fixada. Em upgrade, compara ledger e catálogos do AUTH antes e depois da migration. Os testes verificam limites efetivos, atomicidade, permissões e o contrato de leitura pelo worker. A validação de credenciais, a medição operacional de arquivos reais e a liberação do Web dependem dos respectivos gates.
+
+## Ordem de integração e rollback operacional
+
+1. Confirmar que a migration 087 é a única migration nova prevista e que as três variáveis OPS foram cadastradas exclusivamente no backend. Integrar o backend primeiro. O deploy aplica `087_ops_dou_download_limits.sql` antes de provisionar o login e registrar a chave de assinatura.
+2. Aguardar os serviços e conferir o health, a entrada da 087 no ledger, o login da role dedicada e `platform_dou_limits_ready()` em leitura. Integrar o Web somente após essas checagens.
+3. Em caso de falha, interromper a integração do Web. Se o Web já estiver ativo, reverter primeiro o Web para o deployment saudável anterior. Para falha no backend, restaurar os deployments saudáveis anteriores dos serviços afetados e conferir novamente o health e os estados operacionais.
+4. A reversão dos serviços deixa a 087, a role e a chave no banco. Preservar o ledger e encaminhar qualquer mudança nesses objetos para decisão separada.
