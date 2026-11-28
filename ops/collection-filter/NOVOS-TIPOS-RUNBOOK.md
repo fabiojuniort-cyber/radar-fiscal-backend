@@ -2,8 +2,8 @@
 
 **O que esta rotina faz:** grava, no Filtro de Coleta, a regra de cada um dos 616 tipos da planilha `novos-tipos-2026-11.csv`:
 - 19 com o modo **Manter sempre**;
-- 50 com o modo **Manter só se tiver termo tributário**;
-- 547 com o modo **Excluir, salvo termo forte**.
+- 52 com o modo **Manter só se tiver termo tributário**;
+- 545 com o modo **Excluir, salvo termo forte**.
 
 As mudanças em relação à planilha recebida estão em `novos-tipos-2026-11-ajustes.md`.
 
@@ -102,7 +102,7 @@ nenhuma publicação foi apagada (rotina só usa /save)
 ## 5. Conferir na tela que as regras entraram
 
 1. Entre no site do TriFaros com a sua conta de administrador e abra **Administração → Filtro de Coleta** (`/admin/filtro-coleta`).
-2. No topo, **"Política publicada: vX · revisão N"**: a revisão deve ter aumentado cerca de 616 em relação a antes.
+2. No topo, **"Política publicada: vX · revisão N"**: cada tipo salvo aumenta a revisão em 1. O aumento deve ser igual ao número `salvos=` do resumo da rotina (somando as execuções), mais qualquer outra alteração feita no Filtro de Coleta no mesmo período. Se a rotina salvou menos de 616 porque alguns tipos já não estavam na fila, a revisão sobe menos.
 3. A aba **"Novos tipos (N)"** deve mostrar bem menos itens. Os tipos gravados saem da fila.
 4. Na aba **Tipos**, filtre a coluna **Nome do ato** por alguns tipos da planilha (por exemplo "Extratos de Contratos", "Comunicado", "Renovação de Inscrição Estadual") e confira a coluna **Modo**:
    - "Excluir, salvo termo forte";

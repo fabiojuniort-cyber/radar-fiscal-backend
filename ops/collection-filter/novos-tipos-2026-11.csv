@@ -160,7 +160,7 @@ doe-sp;ATOS NORMATIVOS;Decisão de Processo Administrativo;1;EXCLUDE_UNLESS_STRO
 doe-sp;ATOS NORMATIVOS;Decisão de Processo Administrativo Sancionatório;2;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 doe-sp;ATOS NORMATIVOS;Decisão de Processo Administrativo Sancionatório Sei;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 doe-sp;ATOS NORMATIVOS;Decisão de Processo Administrtaivo Sancionatório;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
-doe-sp;ATOS NORMATIVOS;Decisão de Recurso Administrativo;2;EXCLUDE_UNLESS_STRONG;3-nao-tributario
+doe-sp;ATOS NORMATIVOS;Decisão de Recurso Administrativo;2;KEEP_IF_TAX_TERM;2-generico
 doe-sp;ATOS NORMATIVOS;Decisão Nº Junta Técnica de Primeira Instância Parecer Técnico da Junta Técnica de Primeira Instância;43;KEEP_IF_TAX_TERM;2-generico
 doe-sp;ATOS NORMATIVOS;Decisão Nº Junta Técnica de Última Instância Parecer Técnico;4;KEEP_IF_TAX_TERM;2-generico
 doe-sp;ATOS NORMATIVOS;Decisões da Diretora de Assuntos Jurídicos;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
@@ -601,7 +601,7 @@ dou;DO3;Extrtao de Termo Aditivo;2;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 dou;DO3;Extrtato de Dispensa de Licitação Eletrônica;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 dou;DO3;Nota de Empenho;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 dou;DO1;Partaria Senatran;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
-dou;DO1;Pautas de Julgamentos;3;EXCLUDE_UNLESS_STRONG;3-nao-tributario
+dou;DO1;Pautas de Julgamentos;3;KEEP_IF_TAX_TERM;2-generico
 dou;DO3;Pregão Presencial;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 dou;DO3;Resultado da Chamada Pública;2;EXCLUDE_UNLESS_STRONG;3-nao-tributario
 dou;DO3;Resultado de Classificação;1;EXCLUDE_UNLESS_STRONG;3-nao-tributario
