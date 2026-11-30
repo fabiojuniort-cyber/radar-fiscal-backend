@@ -554,8 +554,10 @@ function failureMetadata(
 export async function finishCollectionAttempt(
   db: Kysely<DB>,
   input: FinishAttemptInput,
+  finishedAt = new Date(),
 ): Promise<boolean> {
-  const finishedAt = new Date();
+  // PostgreSQL start timestamps can have finer precision than a JavaScript Date.
+  const finishedAtOrStart = sql<Date>`greatest(started_at, ${finishedAt}::timestamptz)`;
   if (input.workerId !== undefined && !input.runId) {
     throw new Error('runId is required to verify collection run ownership');
   }
@@ -611,7 +613,7 @@ export async function finishCollectionAttempt(
         .updateTable('collection_attempts')
         .set({
           status: 'SUCCESS',
-          finished_at: finishedAt,
+          finished_at: finishedAtOrStart,
           response_time_ms: outcome.durationMs,
           retryable: false,
           metadata: asJson({
@@ -640,7 +642,7 @@ export async function finishCollectionAttempt(
       .updateTable('collection_attempts')
       .set({
         status: input.outcome.status,
-        finished_at: finishedAt,
+        finished_at: finishedAtOrStart,
         response_time_ms: input.outcome.durationMs,
         http_status:
           input.outcome.httpStatus ?? null,
