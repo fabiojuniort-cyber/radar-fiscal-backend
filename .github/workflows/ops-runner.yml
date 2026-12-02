@@ -167,8 +167,44 @@ jobs:
           END
           $proof$;
           SQL
+          "${test_client[@]}" <<'SQL'
+          CREATE ROLE ops01_select_only LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;
+          REVOKE ALL ON DATABASE radar_fiscal_test FROM PUBLIC;
+          REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+          GRANT CONNECT ON DATABASE radar_fiscal_test TO ops01_select_only;
+          GRANT USAGE ON SCHEMA public TO ops01_select_only;
+          GRANT SELECT ON ops01_fixture TO ops01_select_only;
+          SQL
+          # Second proof: a role that only holds SELECT, even with the session in read-write mode.
+          env -i PATH="$PATH" psql -X --no-password -h 127.0.0.1 -p "$PGPORT" -U ops01_select_only -d radar_fiscal_test -v ON_ERROR_STOP=1 <<'SQL'
+          SET default_transaction_read_only = off;
+          DO $proof$
+          DECLARE
+            denied integer := 0;
+          BEGIN
+            IF current_user <> 'ops01_select_only'
+              OR current_setting('transaction_read_only') <> 'off'
+              OR (SELECT count(*) FROM ops01_fixture) <> 2
+            THEN
+              RAISE EXCEPTION 'OPS01_SELECT_ONLY_GATE_FAILED';
+            END IF;
+            BEGIN INSERT INTO ops01_fixture VALUES (3); RAISE EXCEPTION 'OPS01_SELECT_ONLY_INSERT_ACCEPTED';
+            EXCEPTION WHEN insufficient_privilege THEN denied := denied + 1; END;
+            BEGIN UPDATE ops01_fixture SET id = id + 10; RAISE EXCEPTION 'OPS01_SELECT_ONLY_UPDATE_ACCEPTED';
+            EXCEPTION WHEN insufficient_privilege THEN denied := denied + 1; END;
+            BEGIN DELETE FROM ops01_fixture; RAISE EXCEPTION 'OPS01_SELECT_ONLY_DELETE_ACCEPTED';
+            EXCEPTION WHEN insufficient_privilege THEN denied := denied + 1; END;
+            BEGIN TRUNCATE ops01_fixture; RAISE EXCEPTION 'OPS01_SELECT_ONLY_TRUNCATE_ACCEPTED';
+            EXCEPTION WHEN insufficient_privilege THEN denied := denied + 1; END;
+            BEGIN CREATE TABLE ops01_probe (id integer); RAISE EXCEPTION 'OPS01_SELECT_ONLY_CREATE_ACCEPTED';
+            EXCEPTION WHEN insufficient_privilege THEN denied := denied + 1; END;
+            IF denied <> 5 THEN RAISE EXCEPTION 'OPS01_SELECT_ONLY_DENIALS_%', denied; END IF;
+          END
+          $proof$;
+          SQL
+          [[ "$("${test_client[@]}" -At -c 'SELECT count(*) FROM ops01_fixture')" == 2 ]]
           mkdir -p ops-evidence
-          printf '%s\n' OPS01_TASK=prove_f2_isolated OPS01_RESULT=PASS PG_MAJOR=18 SYNTHETIC_ROWS=2 WRITE_DENIED=YES PRODUCTION_ACCESS=NONE \
+          printf '%s\n' OPS01_TASK=prove_f2_isolated OPS01_RESULT=PASS PG_MAJOR=18 SYNTHETIC_ROWS=2 WRITE_DENIED=YES SELECT_ONLY_ROLE_DENIED=5 PRODUCTION_ACCESS=NONE \
             | tee ops-evidence/summary.txt
           cat ops-evidence/summary.txt >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
