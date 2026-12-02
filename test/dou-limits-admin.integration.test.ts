@@ -24,7 +24,9 @@ async function prepareWrite(actor: string, proposed: typeof limits): Promise<Sig
     write = { sql, values };
     return { rows: [{ limits: proposed }] };
   } };
-  await saveAdminDouLimits(capture as unknown as Pool, actor, proposed);
+  const signingSecret = process.env.DOU_LIMITS_SIGNING_SECRET;
+  assert.ok(signingSecret);
+  await saveAdminDouLimits(capture as unknown as Pool, actor, proposed, signingSecret);
   assert.ok(write);
   return write;
 }
