@@ -1,7 +1,7 @@
 {
-  "baseMilliseconds": 44564,
-  "candidateMilliseconds": 37595,
-  "combinedPeakRssKiB": 1226400,
+  "baseMilliseconds": 38935,
+  "candidateMilliseconds": 36953,
+  "combinedPeakRssKiB": 1040244,
   "node": "v24.21.0",
   "platform": "win32"
 }

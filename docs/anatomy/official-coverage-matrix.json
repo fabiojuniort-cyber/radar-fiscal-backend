@@ -35,7 +35,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "9ebe2e8ec5000ec95c00117a45f8e136a95d376e0d88d1f16e417398efaf98f0",
+      "outputHash": "8b012b3f1b4ffbe0cdb7c7ab7687ffcfb62ae57f3ff8fda73f949883145e5160",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -62,7 +62,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "9115a8675b76365b251fdca8773c25a774c09a25456582253d789b68e1e71413",
+      "outputHash": "efee878113f5ab3979d2de08cab51543eb0fd7b4bc56b0793b64fb2da11c0a30",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -89,7 +89,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "34a1cbe88d53276c8951f3ffeb607734184e824069b8ad23d49eb2b1ea7f4613",
+      "outputHash": "6e82e671a2b07797219d07c208f118f59da49ae67a1fa15b77b5589fe638f574",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -117,7 +117,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "6040945e222abe1b7bd1b630a3fa3f413be74c2214d378ddc9e1c388ec19ba12",
+      "outputHash": "708f1e3c6576cef06e487295fd7acac6abf63c6c0e2b2b8c9856cdd840f8d7c9",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -144,7 +144,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "6a5fe486517a8d17f0d1bc01b7c76a5571aba4aa9a687de6c4a5cca363326ea9",
+      "outputHash": "c4ed85bcfe73c51299a5471c3b00663ad5522875153fb09f5d4e99f9f1e23ad6",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -171,7 +171,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "c3b77a17d06d25ecd05d8fa4deebbb294d3d01a18574e523b43af4a6414a5c80",
+      "outputHash": "9f8d3a7dad8a05bae6851846e83bc3e707f37cdebe1e4c1d12070f76d882e57d",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -199,7 +199,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "4e40df7cb9603d37ee44ec6d54d817e5df59d90c6b617e2dce0984d5e357069c",
+      "outputHash": "cb1669fdba5c1c9cbdfbca6b64f20aa3b8c490c64ffa69e7cdc0caa337ba077a",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -227,7 +227,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "383972f4bdb100d562a9b370218a070a6d30d52efe752604e7990d37b3be1988",
+      "outputHash": "68f15e5f452aa427f57e7e001fe97d29d23cb467a182affe149a6f0387f80e9d",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -254,7 +254,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "8c7fa67e5898408b8d3d72ec3c57e329fe6a9784715b1e9346d16b6b25ae07e7",
+      "outputHash": "eea33ad944c6ff5d44e7d6780442b7b3d9af5a3e5d4a1c3f125a3e87c0062704",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -281,7 +281,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "969b4893c0de5511b2063cd8cb4ba71a05ec54008e17a73e8b95228a5c11bda3",
+      "outputHash": "29f08b6e92151b06d1d6b7d76ed823578f2005876fdee7f1de41ff38cb764343",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -309,7 +309,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "fc9b00fd4cbb909819f4be435d5709b3e3d028540aabc5d146a4bb2ae4e7502f",
+      "outputHash": "214e632852792cba03c64792d2dd79345b8e0937bcc01c21250adafc4c0a6d67",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -336,7 +336,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "4287431417f9cea310b38f97ffa8e7c61cc5715139911d9d6b89b7d774da28be",
+      "outputHash": "a1d52659f7072aef293690f7b35fa3f48eb6d9321f1606336b7c535032eb179a",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -365,7 +365,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "6cce57bd0dd08a011ec7f4ff35a20b1cc049d3430d73140edc02306db5741976",
+      "outputHash": "a741df3653a74430330b924f9b4a8faa83a40016dd7eb41878b38fb008a8f23f",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -392,7 +392,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "6ab5f6b996eed5d89b06c4ea04ea57a5f714749186a3c5900c87226254ff3ae1",
+      "outputHash": "71f9f13702527face173620aaeaeec8fd9180b54bfc3daf945933e632452143b",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -419,7 +419,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "f279c6e3f88cc66b781225349a72ef9ace0cc3a633b7b2e534d5219ce8dc7945",
+      "outputHash": "75733966e749c5a5871be94734735166c9bbe1675650d706c079f45c34be69c1",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -446,7 +446,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "f55083892098208900668eba2fa04516dbdce01fb1dc197bd113726db6a41206",
+      "outputHash": "d6dd2f42020216977d26cda081389ff3f51b727c5a1f63461610f804a3b1d496",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -474,7 +474,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "a1ff82995ab3f5777ffa5909f492be69eaee1c7d17194cb0b97176e94373f2f6",
+      "outputHash": "ba6bf4ea0617390a3cd1b9f6de10b4a47c538744f2842d41efddb3e3c597e74d",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -502,7 +502,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "f048048fe70b3dbcfb24369947b6a27a3f68346141c3b74070d075ed5b39bbd4",
+      "outputHash": "1ecee766dfa59f149bef8c9a905eca15a0dadedd48d4b8907892483e1c1fd406",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -529,7 +529,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "a1530f1073c49c1df3a158148713ff8cd5e9597b78d4397ef6aef8eac9a281ac",
+      "outputHash": "51dc74b82b9ccd42fc9daf83cd17f27f3f6ff008381fc6c62c87323145d62992",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -557,7 +557,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "a1c326e8ec342595e888f05585d038a17bd1c99be99670615b6637878ba77b81",
+      "outputHash": "964a060f88741a1794e3f2c8e1e49080b0fddf30bc16d4bc072786a52a7d04dc",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -585,7 +585,7 @@
       },
       "profile": "NORMAS-LEG",
       "diagnostic": null,
-      "outputHash": "e9f44a81fca3681b61e86a5791344b0fc78b8992c3bf6a1b53dbc4aec2774aad",
+      "outputHash": "3063e46fbf246e29250639d29a7f309cfd64de5ccd9a918afce90b65644f2497",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -641,7 +641,7 @@
       },
       "profile": "NORMAS-LEG",
       "diagnostic": null,
-      "outputHash": "add125fc8dcc7ae9ba9344a33beff2060a4dc2ff3c725d3958f92a441f4d674c",
+      "outputHash": "043776cfe535ec5de145ff473a97ce7d2bc9425c8cf17e76fb30caab399afde6",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -697,7 +697,7 @@
       },
       "profile": "PLANALTO",
       "diagnostic": null,
-      "outputHash": "8b37c5498926f4fd810353935f5eb107e1ddd65fb1428937836e2b2e2c96ccae",
+      "outputHash": "ab705d2bea595db031b5c9f5f50d83e8359dd5d34b3277e7db0d111769050512",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -731,7 +731,7 @@
       },
       "profile": "PLANALTO",
       "diagnostic": null,
-      "outputHash": "78845f1d9fc69114f3311a76c48e1b5cc4c4a451c79733d2bdd098cb34470c3a",
+      "outputHash": "c09232fb434e8d1f2898e5811893f6f24a3fda7f4231e8ad2113a094b65550e9",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -767,7 +767,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "c688fd03b64b26b8e07dc5aaa1ccfdbbbca68b060f65e1fd00d2f5df9d7b38ff",
+      "outputHash": "0b9074563dc1eb736e091fc109c53c9c0220d76015c273c3a462a9eff722b26d",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -796,7 +796,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "398ac250b9eabbc8ea55b83091d50fb00ccb1bf71753e3f1ebd02d0eda18cb97",
+      "outputHash": "a5ddd828615cd92d70c75367c74b7b1f47091fb896c5eac9c8cee12670d33166",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -825,7 +825,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "1f8c159f49ee9b040554d66ae0feccfb6263c297b77f45f3e10987582c4f8ab1",
+      "outputHash": "8ca9bcd0fd7f0dfe25b0de62b397de46d048793be250050c55600e04a547af85",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -854,7 +854,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "85004780e34c12791663487cc8972c2b23afd6b625dbd6794c73cba864e96d93",
+      "outputHash": "f3a1cfd08f631424219aadb9bba593b597ebbbaec0e265e8ebbb22d08100b14c",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -883,7 +883,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "3e780fdb896ecf8257f6af30edb9d54582940531ef434d1473a2689ae9e42e96",
+      "outputHash": "139542c3b7557eeaa5dce74951709b22ad2f97f581335a8adfabce36bb431c8d",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -912,7 +912,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "e44cd968eeab754d9250e2ce09460e604eb938c22d93181cdeb0929f69a94acc",
+      "outputHash": "83c0cb1c9d2b199f75c6d742960e872c52255848e3777d85f43dddbad1b627bd",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -940,7 +940,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "d0edc848936f6e77f1e231e4f12ba35ffb937b150ad66258ee0d0b317616a319",
+      "outputHash": "9412c11a4ccd334abfde212092e814fae6f07a589d04141fc12e056e9db2bfcf",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -969,7 +969,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "4945ade4021b2ced9616c80c30b7a3e573fecb239c8f44add7f9d284393e6024",
+      "outputHash": "d03340926aee6f9d218a00815812eded1f41954f46c938c9b2f7f9b7729ccfa8",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -998,7 +998,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "b32e7a6791f766c19f366c20aeba9518657e7ebcef9498a8db5e46361fe296b2",
+      "outputHash": "2417c1636d2f3066a624c219d55d5b66d762f3f714e0ffc6b895de68f0ed2873",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -1028,7 +1028,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "6cb510d1afeac6cd19f1764628b4e2a6fed63fd7dde8e40e75717423f5a97c9b",
+      "outputHash": "e3ab8ace4bdd8f9ed255cc3469c120f9e796250b49fc546317df08fe15c4cb0d",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1057,7 +1057,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "d13fe7724a8296cde7898f6f75ed7b3c85c0b175bca25b5de725751161aa449f",
+      "outputHash": "590e0c1a646a34b5df65a9f226e82b4121a1d98753987ae0b859d8e3e8a0763b",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1086,7 +1086,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "6b5c377a0b2d20949e6c0c5d83660a0804798d79613accf59501397a933475c8",
+      "outputHash": "afc748f3509d9f24c75e9a9aacaeed62a69e0d179f9a4c358a49dc101adbcf7f",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1115,7 +1115,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "a8dc78444ffb10b5d49e98c77ed7390739ffc1caadf37e7f26ea7cad93bbfc6d",
+      "outputHash": "94b376181554a11bc8ac358eb67258e1bd0461762b6191e5fa7bcd33cefaf3de",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1144,7 +1144,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "59c6d57cae1493d49e5b16aedee37c967249369742cb5718ea2732ed00a46040",
+      "outputHash": "e845f300bf514ba3482766fa4f13d953b91b84643119d669b49eda8ee866ae5e",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1173,7 +1173,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "90448c99f11a669aa3e7260cf16e4fdb0a36b48c7f6f9709c74e3adbf40eaaf7",
+      "outputHash": "a9a75f1dd57759ed7b9e7bd234ca05b5768d52a6c7d9ff5bffb40b3c735dfdaa",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1202,7 +1202,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "e094b302140337ba94912e82d6a9ad5110b04aeb14e7f7290ea840b6351c5f5b",
+      "outputHash": "c87f8ada6171dc7f8e0f4407063e19cd68e44ae0674789e40cb8d5dd5b7ecb96",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1231,7 +1231,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "9b037bac10343a68fbcc75051c1af879ea0cfed9d409e321b2317fe769e64e4b",
+      "outputHash": "be098b8ff878f10463e1886fc67b4b9a94da7076ec8a5d7948777f1a0dbcbda6",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -1262,7 +1262,7 @@
         "accepted": true
       },
       "profile": "PLANALTO",
-      "outputHash": "0864a971813e1801156f21443ef8356b329ca1c7d7f4ebf7e42a7a25add131b6",
+      "outputHash": "d16e6f0fce8efc9fadf0f0d3b39fd072c19cdbfac690abd7ae640775c7642efe",
       "notes": [],
       "decoding": {
         "encoding": "windows-1252",
@@ -1301,7 +1301,7 @@
         "accepted": false
       },
       "profile": "PLANALTO",
-      "outputHash": "7173378d87c72e8e600c738edd9c60b1fc5bb292545914604f1d6afed83c2904",
+      "outputHash": "f29244ef484de6b3c8d18373f195e1414647a86272e8255b7abc732be8aa4add",
       "notes": [
         "partial reading — never accepted as complete: status partial; 5662 unidentified chars; limitations unidentified_content"
       ],
@@ -1344,7 +1344,7 @@
         "accepted": false
       },
       "profile": "CONFAZ",
-      "outputHash": "02f4d2f77181a0f54cdd8fc4c188aea88d416b8501bd5a427c0390a0e1d4649a",
+      "outputHash": "1d8e89e354db9e82731f302177d4bf17d496a821d081415f482575307d619905",
       "notes": [
         "partial reading — never accepted as complete: status partial; limitations entity_extraction_failed"
       ],
@@ -1375,7 +1375,7 @@
         "accepted": true
       },
       "profile": "CONFAZ",
-      "outputHash": "2ae4fbf09b4d4a73de1d7f5b2b058c6f6bd3be3e8ba0f60a0345942ab924e6fb",
+      "outputHash": "7532cab5f9e2c5dcd14d45721a73e74ad334ab5cce49c026ed5a99cf39abd6db",
       "notes": [],
       "readingComplete": true
     },
@@ -1403,7 +1403,7 @@
         "accepted": false
       },
       "profile": "CONFAZ",
-      "outputHash": "e60b91c316dfdb16d69162130bfb4de8670ece7bfdb6f2f8404a1fe6294e2684",
+      "outputHash": "073b1afc9441b21056949f4e7c8cdde2c8a73b9ee7220f676562a6ca86d3bef1",
       "notes": [],
       "readingComplete": true
     },
