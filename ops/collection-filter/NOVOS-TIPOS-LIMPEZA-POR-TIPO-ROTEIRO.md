@@ -6,25 +6,34 @@ Este roteiro aplica a **Opção A do Guia 2** (`NOVOS-TIPOS-LIMPEZA-PELA-TELA.md
 
 > ⚠️ Nunca cole senha, token ou cookie no chat, em issue ou em PR.
 
-## 1. Montar a fila por volume (no computador do Fábio, só leitura)
+## 1. Levantar o lote, somente leitura (Fábio, no PowerShell)
 
-A rotina do Guia 1 já gravou, para cada tipo salvo, quantas publicações guardadas aquele modo descartaria. Essa contagem é a coluna `publicacoes_ja_guardadas_que_este_modo_descartaria_...` de `$OUT\phase1-report.csv`. Para listar os 20 maiores do grupo 3, rode no PowerShell, com o mesmo `$OUT` do Guia 1:
+Abra a janela como no Guia 1, seção 2: entre em `cd $HOME\radar-fiscal-backend` e defina `$BASE`, o e-mail e a senha oculta. Depois atualize o código e rode o levantamento. Passe os **dois** relatórios da `phase1`: o da planilha principal e o da complementar. Ajuste os caminhos se as pastas tiverem outro nome.
 
 ```powershell
-$rep = Get-Content "$OUT\phase1-report.csv" -Encoding UTF8 | ConvertFrom-Csv -Delimiter ';'
-$col = ($rep[0].PSObject.Properties.Name | Where-Object { $_ -like 'publicacoes_ja_guardadas*' })
-$rep | Where-Object { $_.modo -eq 'EXCLUDE_UNLESS_STRONG' -and $_.resultado -eq 'SAVED' } |
-  Sort-Object { [int]$_.$col } -Descending |
-  Select-Object -First 20 fonte, secao, tipo, @{n='na_previa_do_save';e={$_.$col}}, blockedCompany, blockedOtherSource |
-  Format-Table -AutoSize
+git checkout main; git pull; npm ci
+$SURVEY = "$HOME\filtro-coleta\limpeza-lote-1"
+npx tsx ops/collection-filter/survey-cleanup.ts --base-url $BASE --report "$OUT\phase1-report.csv" --report "$OUT_COMPLEMENTAR\phase1-report.csv" --out $SURVEY --top 10 --candidates 20
 ```
 
-Esse comando só lê um arquivo local. Não acessa o site e não apaga nada.
+O que o levantamento faz:
+1. **Ordena os tipos do grupo 3** ("Excluir, salvo termo forte") pela contagem registrada quando cada regra foi salva. Para isso só lê os arquivos locais.
+2. **Consulta a prévia ao vivo dos 20 maiores**, duas vezes por tipo, para separar o que seria apagado do que fica por termo forte. A prévia **só lê** e não grava, não confirma e não apaga nada. Cada consulta percorre o acervo da fonte e pode levar alguns segundos.
+3. **Reordena pela contagem ao vivo** e propõe os **10 maiores** em `$SURVEY\lote-proposto.md`. Para cada tipo, o arquivo traz:
+   - quantas seriam apagadas;
+   - quantas ficam protegidas (empresa cliente / outra origem oficial);
+   - quantas ficam por termo forte;
+   - 3 títulos de exemplo.
 
-- A contagem é a do momento em que a regra foi salva e pode ter mudado desde então. **O número que vale é o da prévia na tela** (passo 2.4).
-- Tipos com `0` não têm o que apagar e não precisam entrar na fila.
+Os arquivos gerados são estes:
 
-**Ordem provisória,** caso o relatório não esteja à mão. Ela vem da coluna "ocorrências" da planilha e serve só como referência, porque não é a contagem do acervo:
+| Arquivo | Conteúdo |
+|---|---|
+| `lote-proposto.md` | O lote para aprovação. Mande este arquivo para a COORD, **sem senha**. |
+| `previas-ao-vivo.csv` | Os 20 tipos consultados, com todos os números. |
+| `grupo3-ordenado-pelo-save.csv` | Todos os tipos do grupo 3, pela contagem do save. |
+
+**Ordem provisória,** só para referência, caso o levantamento ainda não tenha rodado. Ela vem da coluna "ocorrências" da planilha e serve só como referência, porque não é a contagem do acervo:
 
 | # | Fonte | Seção | Tipo | Ocorrências na planilha |
 |---:|---|---|---|---:|
@@ -44,11 +53,11 @@ Esse comando só lê um arquivo local. Não acessa o site e não apaga nada.
 1. Entre como administrador em **Administração → Filtro de Coleta** (`/admin/filtro-coleta`), aba **Tipos**.
 2. Filtre a coluna **Nome do ato** pelo tipo e confira a **Fonte** e a **Seção**. O modo deve estar em **"Excluir, salvo termo forte"**.
 3. Para abrir a prévia, mude o **Modo** para **"Manter sempre"**. Isso salva e não apaga nada. Depois mude de volta para **"Excluir, salvo termo forte"**, e abre a janela **"Classificar Nome do ato"**.
-4. Clique em **"Consultar prévia F3"** e **anote** na tabela da seção 3:
+4. Clique em **"Consultar prévia F3"** e confira se o número bate com o `lote-proposto.md`. Se a diferença for grande, anote e mande para a COORD antes de seguir. Anote na tabela da seção 3:
    - **N**, que aparece em "N publicações serão apagadas ao salvar";
    - as **protegidas**: empresa cliente e outra origem oficial;
    - **3 amostras** de título.
-5. **Pare aqui e decida (Fábio):**
+5. **O lote só segue depois de aprovado pelo Fábio** com base no `lote-proposto.md`. Na tela, para cada tipo:
    - se alguma amostra for tributária ou houver dúvida, clique em **Cancelar**. Nada é apagado. Anote "não aprovado" e o motivo, e mande para a COORD;
    - se aprovar, siga para o passo 6.
 6. Clique em **"Salvar e excluir N publicações"**. A exclusão anda em lotes de até 500, e **"Parar após o lote atual"** interrompe com segurança.
