@@ -4,7 +4,7 @@ Este guia é **separado** da rotina de regras (Guia 1). As duas coisas são dife
 
 | | Guia 1: rotina `apply-new-types` | Guia 2: tela do Filtro de Coleta |
 |---|---|---|
-| O que faz | Grava a regra de cada um dos 616 tipos | Apaga publicações **já guardadas** que a regra descarta |
+| O que faz | Grava a regra de cada um dos 615 tipos | Apaga publicações **já guardadas** que a regra descarta |
 | Apaga alguma coisa? | **Não. Nunca.** Só usa `/save`. | **Sim.** A exclusão é física, em lotes de até 500. |
 | Efeito | Vale para as coletas **futuras** | Vale para o **acervo existente** |
 | Quando usar | Primeiro | Depois, se e quando você decidir limpar o acervo |
@@ -40,7 +40,7 @@ Apaga **só** as publicações já guardadas de **um** Nome do ato.
 
 O botão **"Reaplicar filtro ao acervo"**, no topo da página, aplica **todas as regras da política** ao acervo de uma vez. Por isso é **mais amplo** do que os 545 tipos de exclusão. Ele também inclui:
 - **todas as regras de exclusão que já existiam** antes desta rotina, não só as novas;
-- **os tipos "Manter só se tiver termo tributário"**, tanto os 52 desta planilha quanto os que já existiam: as publicações deles **sem** termo tributário também entram na limpeza. Na Opção A, nada desses tipos é apagado.
+- **os tipos "Manter só se tiver termo tributário"**, tanto os 51 desta planilha quanto os que já existiam: as publicações deles **sem** termo tributário também entram na limpeza. Na Opção A, nada desses tipos é apagado.
 
 Use só se a prévia mostrar exatamente o que você quer apagar:
 
@@ -53,6 +53,8 @@ Use só se a prévia mostrar exatamente o que você quer apagar:
 4. Se estiver tudo certo, clique em **"Confirmar exclusão"**. A exclusão anda em lotes de até 500. Use **"Pausar"** e **"Continuar"** para controlar o ritmo.
 
 ## Recomendação
+
+- Roteiro passo a passo, com fila por volume e aprovação do Fábio por tipo: `NOVOS-TIPOS-LIMPEZA-POR-TIPO-ROTEIRO.md`.
 
 - Comece pela **Opção A** nos tipos de maior volume (por exemplo "Extratos de Contratos", "Extratos de Termos Aditivos", "Comunicado", se for o caso) e confira as amostras de cada um.
 - Use a **Opção B** só se a lista "Quantidades por Nome do ato" estiver toda de acordo com o que você quer apagar.

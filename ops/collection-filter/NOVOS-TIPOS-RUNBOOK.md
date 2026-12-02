@@ -1,8 +1,8 @@
-# Guia 1 — Gravar as regras dos 616 Novos tipos (Windows, PowerShell)
+# Guia 1 — Gravar as regras dos 615 Novos tipos (Windows, PowerShell)
 
-**O que esta rotina faz:** grava, no Filtro de Coleta, a regra de cada um dos 616 tipos da planilha `novos-tipos-2026-11.csv`:
+**O que esta rotina faz:** grava, no Filtro de Coleta, a regra de cada um dos 615 tipos da planilha `novos-tipos-2026-11.csv`:
 - 19 com o modo **Manter sempre**;
-- 52 com o modo **Manter só se tiver termo tributário**;
+- 51 com o modo **Manter só se tiver termo tributário**;
 - 545 com o modo **Excluir, salvo termo forte**.
 
 As mudanças em relação à planilha recebida estão em `novos-tipos-2026-11-ajustes.md`.
@@ -68,11 +68,11 @@ Se o `plan` terminar com erro por causa de divergências e você estiver de acor
 
 **`phase1 --dry-run`** só consulta, **não grava nada**. Exemplo de saída (os nomes e números aqui são ilustrativos):
 ```
-inventário READY: 616 tipos abertos
+inventário READY: 615 tipos abertos
 [dry-run] doe-sp/Aviso KEEP_IF_TAX_TERM preview count=0 (informativo; nada é apagado) 812ms
 [dry-run] dou/Extratos de Contratos EXCLUDE_UNLESS_STRONG preview count=44 (informativo; nada é apagado) 1530ms
 ...
-phase1 resumo: salvos=0 ja_salvos=0 sem_item_vivo=0 erro=nao dry_run=true
+phase1 resumo: salvos=0 ja_salvos=0 nomes_invalidos=0 sem_item_vivo=0 erro=nao dry_run=true
 nenhuma publicação foi apagada (rotina só usa /save)
 ```
 O `count` mostra quantas publicações **já guardadas** aquele modo descartaria numa **limpeza futura**. **Esta rotina não apaga essas publicações.**
@@ -85,24 +85,25 @@ npx tsx ops/collection-filter/apply-new-types.ts phase1 --base-url $BASE --csv $
 
 Exemplo de saída (os nomes e números aqui são ilustrativos):
 ```
-inventário READY: 616 tipos abertos
+inventário READY: 615 tipos abertos
 [saved] doe-sp/Aviso KEEP_IF_TAX_TERM rev=1201 preview=0 840ms
 [saved] dou/Extratos de Contratos EXCLUDE_UNLESS_STRONG rev=1202 preview=44 1611ms
 ...
-phase1 resumo: salvos=616 ja_salvos=0 sem_item_vivo=0 erro=nao dry_run=false
+phase1 resumo: salvos=615 ja_salvos=0 nomes_invalidos=0 sem_item_vivo=0 erro=nao dry_run=false
 nenhuma publicação foi apagada (rotina só usa /save)
 ```
 
-- São 616 tipos, um de cada vez. Pode levar de **minutos a cerca de uma hora**.
+- São 615 tipos, um de cada vez. Pode levar de **minutos a cerca de uma hora**.
 - Se cair a conexão ou você fechar a janela, **rode o mesmo comando de novo, com o mesmo `$OUT`**. Os tipos já salvos são pulados (`[skip] ... já salvo`).
 - Não apague a pasta `$OUT` enquanto não terminar.
+- Se o servidor recusar o **nome** de um tipo por não ser um nome de ato (`invalid_direct_rule_name`, por exemplo "96/2026"), a rotina **pula** o tipo, mostra `[pulado] ...` e **continua**. O resumo traz `nomes_invalidos=N`, e a lista fica em `$OUT\phase1-invalid-names.csv`. Mande essa lista para a COORD. Nada é gravado para esses tipos.
 - Se aparecer erro (`erro=sim`), a rotina para no primeiro tipo com problema. Copie as últimas linhas, **sem a senha**, para a COORD.
 - O relatório por tipo fica em `$OUT\phase1-report.csv`, que abre no Excel.
 
 ## 5. Conferir na tela que as regras entraram
 
 1. Entre no site do TriFaros com a sua conta de administrador e abra **Administração → Filtro de Coleta** (`/admin/filtro-coleta`).
-2. No topo, **"Política publicada: vX · revisão N"**: cada tipo salvo aumenta a revisão em 1. O aumento deve ser igual ao número `salvos=` do resumo da rotina (somando as execuções), mais qualquer outra alteração feita no Filtro de Coleta no mesmo período. Se a rotina salvou menos de 616 porque alguns tipos já não estavam na fila, a revisão sobe menos.
+2. No topo, **"Política publicada: vX · revisão N"**: cada tipo salvo aumenta a revisão em 1. O aumento deve ser igual ao número `salvos=` do resumo da rotina (somando as execuções), mais qualquer outra alteração feita no Filtro de Coleta no mesmo período. Se a rotina salvou menos de 615 porque alguns tipos já não estavam na fila, a revisão sobe menos.
 3. A aba **"Novos tipos (N)"** deve mostrar bem menos itens. Os tipos gravados saem da fila.
 4. Na aba **Tipos**, filtre a coluna **Nome do ato** por alguns tipos da planilha (por exemplo "Extratos de Contratos", "Comunicado", "Renovação de Inscrição Estadual") e confira a coluna **Modo**:
    - "Excluir, salvo termo forte";
@@ -147,6 +148,14 @@ npx tsx ops/collection-filter/apply-new-types.ts phase1 --base-url $BASE --csv $
 - **Na `phase1`:** os 47 aparecem como `[skip] ... já salvo` e não são gravados de novo. Os tipos do DOE-SP que ainda estão na fila aparecem como `[saved]`.
 - **No fim:** de novo `nenhuma publicação foi apagada (rotina só usa /save)`.
 - **Tipos que continuarem como "sem item vivo"** não estão mais na fila aberta, ou porque já foram classificados ou porque o nome mudou. Eles estão listados em `$OUT\divergences.md`. A rotina não grava nada para eles.
+
+## 8. Nomes inválidos e a linha "658/2026" (02/12/2026)
+
+A segunda execução terminou com `ja_salvos=397`, `sem_item_vivo=218` e `erro=nao`, e a fila de Novos tipos caiu para 92. Nenhuma publicação foi apagada.
+
+- **"658/2026" saiu da planilha.** É um resto de extração, só um número, e o servidor não aceita regra com esse nome. A planilha passou de 616 para 615 linhas: 19 / 51 / 545.
+- **Nomes assim agora são pulados.** Se a fila trouxer outro nome que o servidor recusa (por exemplo "96/2026"), a rotina não para mais: ela pula o tipo e o anota em `$OUT\phase1-invalid-names.csv` (veja a seção 4).
+- **Os 92 tipos que restam na fila** serão classificados pela COORD numa planilha complementar. Ela será rodada com estes mesmos comandos, apontando `$CSV` para a planilha nova e usando **uma pasta `$OUT` nova**.
 
 ## Observações técnicas
 
