@@ -86,6 +86,7 @@ export function buildConnectorRegistry(
 
   registry.register(
     new ConfazConnector({
+      ...(process.env.CONFAZ_PROXY_URL !== undefined ? { proxyUrl: process.env.CONFAZ_PROXY_URL } : {}),
       ...(options.db
         ? {
             readSourceState: (sourceId) =>

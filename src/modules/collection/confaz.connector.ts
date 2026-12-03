@@ -1,3 +1,5 @@
+import { ProxyAgent } from 'undici';
+
 import type {
   CollectionConnector,
   ConnectorExecutionContext,
@@ -15,12 +17,24 @@ const DEFAULT_BOOTSTRAP_WINDOW_PER_FAMILY = 3;
 
 export const CONFAZ_CONNECTOR_KEY = 'confaz';
 
-/**
- * Egress route used to reach the portal. Only direct egress exists today; the
- * field is persisted so monitoring can distinguish it from a future relay and
- * from CONFAZ acts captured through the DOU source (D-006).
- */
-const CONFAZ_ROUTE = 'DIRECT';
+type ConfazRoute = 'DIRECT' | 'HTTP_PROXY';
+
+function createProxyDispatcher(proxyUrl: string): ProxyAgent {
+  try {
+    const url = new URL(proxyUrl);
+    if (!['http:', 'https:'].includes(url.protocol) || url.pathname !== '/' || url.search || url.hash) {
+      throw new Error('Invalid HTTP proxy endpoint');
+    }
+    return new ProxyAgent(url);
+  } catch {
+    throw new ConnectorError('Invalid CONFAZ proxy configuration', {
+      code: 'CONFAZ_INVALID_PROXY_CONFIG',
+      kind: 'FETCH_ERROR',
+      retryable: false,
+      metadata: { route: 'HTTP_PROXY' },
+    });
+  }
+}
 
 export type ConfazFamilyKey =
   | 'convenios'
@@ -124,6 +138,7 @@ export type ConfazSourceStateReader = (
 
 export interface ConfazConnectorOptions {
   fetchImpl?: typeof fetch;
+  proxyUrl?: string;
   readSourceState?: ConfazSourceStateReader;
   now?: () => Date;
   requestSpacingMs?: number;
@@ -1350,12 +1365,12 @@ export function classifyConfazNetworkFailure(error: unknown): ConfazNetworkFailu
   return 'UNKNOWN_NETWORK_ERROR';
 }
 
-function networkConnectorError(error: unknown, url: string): ConnectorError {
+function networkConnectorError(error: unknown, url: string, route: ConfazRoute): ConnectorError {
   if (error instanceof ConnectorError) {
     return error;
   }
 
-  const detail = networkFailureDetail(error);
+  const detail = route === 'DIRECT' ? networkFailureDetail(error) : undefined;
   const failureClass = classifyConfazNetworkFailure(error);
 
   return new ConnectorError(
@@ -1366,11 +1381,11 @@ function networkConnectorError(error: unknown, url: string): ConnectorError {
       retryable: true,
       metadata: {
         url,
-        route: CONFAZ_ROUTE,
+        route,
         failureClass,
         ...(detail ? { networkFailureDetail: detail } : {}),
       },
-      cause: error,
+      ...(route === 'DIRECT' ? { cause: error } : {}),
     },
   );
 }
@@ -1407,6 +1422,9 @@ export class ConfazConnector implements CollectionConnector {
   readonly version = 'confaz-1.1.0';
 
   private readonly fetchImpl: typeof fetch;
+  private readonly route: ConfazRoute;
+  private readonly proxyUrl: string | undefined;
+  private dispatcher?: ProxyAgent;
   private readonly readSourceState: ConfazSourceStateReader | undefined;
   private readonly now: () => Date;
   private readonly refreshKnownPerFamily: number;
@@ -1415,6 +1433,8 @@ export class ConfazConnector implements CollectionConnector {
 
   constructor(options: ConfazConnectorOptions = {}) {
     this.fetchImpl = options.fetchImpl ?? fetch;
+    this.proxyUrl = options.proxyUrl;
+    this.route = this.proxyUrl === undefined ? 'DIRECT' : 'HTTP_PROXY';
     this.readSourceState = options.readSourceState;
     this.now = options.now ?? (() => new Date());
     this.refreshKnownPerFamily =
@@ -1431,21 +1451,24 @@ export class ConfazConnector implements CollectionConnector {
 
     let response: Response;
     try {
-      response = await this.fetchImpl(url, {
+      if (this.proxyUrl !== undefined) this.dispatcher ??= createProxyDispatcher(this.proxyUrl);
+      const request = {
         method: 'GET',
-        redirect: 'follow',
+        redirect: this.dispatcher ? 'error' as const : 'follow' as const,
+        ...(this.dispatcher ? { dispatcher: this.dispatcher } : {}),
         signal,
         headers: {
           'User-Agent': 'RadarFiscal/0.1 (+https://github.com/fabiojuniort-cyber/radar-fiscal-backend; CONFAZ connector)',
           Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
           'Accept-Language': 'pt-BR,pt;q=0.9',
         },
-      });
+      };
+      response = await this.fetchImpl(url, request);
     } catch (error) {
       if (signal.aborted) {
         throw error;
       }
-      throw networkConnectorError(error, url);
+      throw networkConnectorError(error, url, this.route);
     }
 
     if (!response.ok) {
@@ -1523,7 +1546,7 @@ export class ConfazConnector implements CollectionConnector {
           if (context.signal.aborted) {
             throw error;
           }
-          const connectorError = networkConnectorError(error, indexUrl);
+          const connectorError = networkConnectorError(error, indexUrl, this.route);
           partialFailures.push({
             code: connectorError.code,
             message: connectorError.message,
@@ -1543,13 +1566,13 @@ export class ConfazConnector implements CollectionConnector {
             UNREACHABLE_FAILURE_CLASSES.has(failureClass)
           ) {
             throw new ConnectorError(
-              `CONFAZ host unreachable via ${CONFAZ_ROUTE} route (${failureClass}); remaining indexes skipped in this attempt. ${connectorError.message}`,
+              `CONFAZ host unreachable via ${this.route} route (${failureClass}); remaining indexes skipped in this attempt. ${connectorError.message}`,
               {
                 kind: 'SOURCE_UNAVAILABLE',
                 code: 'CONFAZ_HOST_UNREACHABLE',
                 retryable: true,
                 metadata: {
-                  route: CONFAZ_ROUTE,
+                  route: this.route,
                   failureClass,
                   sourceConsulted: false,
                   years,
@@ -1602,7 +1625,7 @@ export class ConfazConnector implements CollectionConnector {
             if (context.signal.aborted) {
               throw error;
             }
-            const connectorError = networkConnectorError(error, link.url);
+            const connectorError = networkConnectorError(error, link.url, this.route);
             partialFailures.push({
               code: connectorError.code,
               message: connectorError.message,
@@ -1625,7 +1648,7 @@ export class ConfazConnector implements CollectionConnector {
           code: 'CONFAZ_ALL_INDEXES_FAILED',
           retryable: true,
           metadata: {
-            route: CONFAZ_ROUTE,
+            route: this.route,
             sourceConsulted: false,
             years,
             indexFailureCount: partialFailures.length,
@@ -1641,7 +1664,7 @@ export class ConfazConnector implements CollectionConnector {
       metadata: {
         source: 'CONFAZ',
         connectorVersion: this.version,
-        route: CONFAZ_ROUTE,
+        route: this.route,
         sourceConsulted: true,
         years,
         indexesAttempted,
