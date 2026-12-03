@@ -155,6 +155,13 @@ jobs:
         if: steps.ci-plan.outputs.full_regression == 'true'
         run: npm run db:prepare
 
+      - name: Smoke compiled Worker without API environment
+        if: steps.ci-plan.outputs.full_regression == 'true'
+        shell: bash
+        run: |
+          DATABASE_URL="postgresql://radar_worker_runtime:${DB_RUNTIME_PASSWORD}@localhost:5432/radar_fiscal_test" \
+            node .github/scripts/worker-startup-smoke.mjs
+
       - name: Clean synthetic legacy audit fixtures before regression (isolated CI only)
         if: steps.ci-plan.outputs.full_regression == 'true'
         run: node ops/onb02/audit-backfill.mjs --apply --ack-irreversible-r7

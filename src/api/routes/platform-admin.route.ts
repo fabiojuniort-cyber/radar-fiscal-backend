@@ -25,7 +25,8 @@ export async function platformAdminRoutes(
   app: FastifyInstance,
 ): Promise<void> {
   const typed = app.withTypeProvider<ZodTypeProvider>();
-  const settingsPool = env.DATABASE_DOU_LIMITS_URL && env.DOU_LIMITS_SIGNING_SECRET
+  const signingSecret = env.DOU_LIMITS_SIGNING_SECRET;
+  const settingsPool = env.DATABASE_DOU_LIMITS_URL && signingSecret
     ? new Pool({ connectionString: env.DATABASE_DOU_LIMITS_URL, max: 2 })
     : undefined;
   app.addHook('onClose', async () => { await settingsPool?.end(); });
@@ -137,8 +138,8 @@ export async function platformAdminRoutes(
     },
     async (request, reply) => {
       try {
-        if (!settingsPool) return reply.status(503).send({ error: 'dou_limits_store_not_ready' });
-        const saved = await saveAdminDouLimits(settingsPool, request.auth!.userId, request.body);
+        if (!settingsPool || !signingSecret) return reply.status(503).send({ error: 'dou_limits_store_not_ready' });
+        const saved = await saveAdminDouLimits(settingsPool, request.auth!.userId, request.body, signingSecret);
         const current = await readAdminDouLimits(app.db, true);
         return reply.send({ ...current, limits: saved, configured: true });
       } catch (error) {
