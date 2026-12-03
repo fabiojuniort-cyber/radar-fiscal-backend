@@ -1,7 +1,6 @@
 import { sql, type Kysely } from 'kysely';
 import { createHmac, randomUUID } from 'node:crypto';
 import type { Pool } from 'pg';
-import { env } from '../../config/env.js';
 import { z } from 'zod';
 import type { DB } from '../../infrastructure/database/database.types.js';
 
@@ -86,11 +85,9 @@ export async function readAdminDouLimits(db: Kysely<DB>, gatewayConfigured = fal
  * A generic app SQL credential cannot call the privileged gateway.
  * Never log the payload MAC, shared secret, or isolated DB URL. */
 export async function saveAdminDouLimits(
-  pool: Pool, userId: string, incoming: unknown,
+  pool: Pool, userId: string, incoming: unknown, signingSecret: string,
 ): Promise<DouDownloadLimits> {
   const limits=douLimitsSchema.parse(incoming);
-  const secret=env.DOU_LIMITS_SIGNING_SECRET;
-  if (!secret || !env.DATABASE_DOU_LIMITS_URL) throw new Error('dou_limits_store_not_ready');
   const issuedAt=Math.floor(Date.now()/1000);
   const nonce=randomUUID();
   const statement=[
@@ -98,7 +95,7 @@ export async function saveAdminDouLimits(
     String(limits.pdfMiB),String(limits.zipMiB),
     String(limits.expandedZipMiB),String(limits.xmlEntryMiB),
   ].join('|');
-  const signature=createHmac('sha256',Buffer.from(secret,'hex'))
+  const signature=createHmac('sha256',Buffer.from(signingSecret,'hex'))
     .update(statement,'utf8').digest('hex');
   const result=await pool.query<{ limits: DouDownloadLimits }>(
     'SELECT public.platform_admin_set_dou_limits($1::uuid,$2::jsonb,$3::bigint,$4::uuid,$5::text) AS limits',
