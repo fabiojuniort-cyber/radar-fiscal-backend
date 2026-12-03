@@ -1,0 +1,254 @@
+{
+  "originalLedgerSha256": "06b8096b602768df59ae9e27ea5206f6269c7cd44042c94ff1510d9096808c35",
+  "preserved": 126,
+  "records": [
+    {
+      "afterEntrySha256": "1f24db8ce0f9fed6863dfe95473e3fbd5d6c3aa6dcb6d1570b271d0dc8ae4f28",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "ddfe55729245509cba45f20b8b7b9f42ef221a22e739695d71d46ec94847e9a7",
+      "beforeStatus": "complete",
+      "cellId": "rfb--instrucao-normativa--pequeno",
+      "sampleId": "rfb:108391"
+    },
+    {
+      "afterEntrySha256": "2a0d1efb2435755ac3040ce1cb8b2108ba5525fc3b39add8c1664672ec709c37",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "f5ee03760bcd538234a7761cb5bd661d18b7dfea06bbd8318ecd1410cc9e60da",
+      "beforeStatus": "complete",
+      "cellId": "rfb--instrucao-normativa--grande",
+      "sampleId": "rfb:115131"
+    },
+    {
+      "afterEntrySha256": "f811064202d4db5ab800172b2a5e9dd9dbe8ac5e5149da86099f713985f26871",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "b3f2943820ac1af69928afb71467301cc51f98477b500690bd47667e7f2251cf",
+      "beforeStatus": "complete",
+      "cellId": "rfb--instrucao-normativa--pequeno",
+      "sampleId": "rfb:133898"
+    },
+    {
+      "afterEntrySha256": "8d54bf58f7a8fad9ea985fad2349dad5c8bdc8e27fd077148ecb468f1fb3a899",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "1894360c6db514ccb6b34c180507c220bd4b675b0ff4c9e4890465c8858c79f7",
+      "beforeStatus": "complete",
+      "cellId": "rfb--portaria--pequeno",
+      "sampleId": "rfb:142967"
+    },
+    {
+      "afterEntrySha256": "3b581ab33a3cd930a3c9ed67d68d9fff339d1ea37a60b6315e158b4d440188e5",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "ab08d1c02fe45e417dd105edc59f8c4d210ba57e5f260388f7c81c5701ccbce0",
+      "beforeStatus": "complete",
+      "cellId": "rfb--portaria--medio",
+      "sampleId": "rfb:148693"
+    },
+    {
+      "afterEntrySha256": "eac2c7226ad1cce3456c7506e072278ab0f542cd0b4bf2baf8270b57c36edd4e",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "fe8da60c269f9c34d88d1bc56017ad0344370926dcd51391f3facc0a90f42ff5",
+      "beforeStatus": "complete",
+      "cellId": "rfb--ato-declaratorio-interpretativo--pequeno",
+      "sampleId": "rfb:37103"
+    },
+    {
+      "afterEntrySha256": "8415f5e2ff155d6dcb19b8a3acec44e16c011839ec424f14fd8d1da4a4c398c5",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "8295acc87a12c23667487b277742c6386dfc0d7a6eaa37a0cb7b0b8946425a46",
+      "beforeStatus": "complete",
+      "cellId": "rfb--ato-declaratorio-executivo--pequeno",
+      "sampleId": "rfb:148629"
+    },
+    {
+      "afterEntrySha256": "4d542a725d89e6ca9141a95350cdf4615351af6b41fe1bed50c6bf4e67610e04",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "f77e2a56cefc45d03a6654cb90d0b015e2223d950fc6527b77a7286fc7ed5512",
+      "beforeStatus": "complete",
+      "cellId": "rfb--resolucao--pequeno",
+      "sampleId": "rfb:122645"
+    },
+    {
+      "afterEntrySha256": "ebea8363576626be7ee04eaf222d2605a115a065b1962c06a4ae6e25702af142",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "a678f1534ee9504c88601336150f90388aed4cc1464a15d7e06dd0698812239c",
+      "beforeStatus": "complete",
+      "cellId": "confaz--convenio-icms--pequeno",
+      "sampleId": "M14"
+    },
+    {
+      "afterEntrySha256": "c84cf65985b57c9d493359edfb91ed260b7cfcc19bbe137f865301898c52471d",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "0d4e2bd0cf27a1d59221fb907d05305549a91a57458d816e4b3ec40a248e2465",
+      "beforeStatus": "complete",
+      "cellId": "confaz--convenio-icms--pequeno",
+      "sampleId": "M16"
+    },
+    {
+      "afterEntrySha256": "aaabef9035d7a3c2d050be16808c5dace805e16002b7436a147152210bde7f3d",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "f44a644757195b4830b51350c0c0640a4e0afadd3a9850a75c13bb21d4e69f23",
+      "beforeStatus": "complete",
+      "cellId": "confaz--ajuste-sinief--pequeno",
+      "sampleId": "M18"
+    },
+    {
+      "afterEntrySha256": "1518f5088f0410b7703a81f5c58302205c8dbd325811c519b6da86ce27bfa548",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "34c51e6db267cbe108148cc87a91a29d77d53a1650c6eeceb20057fc83cad886",
+      "beforeStatus": "complete",
+      "cellId": "confaz--ajuste-sinief--grande",
+      "sampleId": "M19"
+    },
+    {
+      "afterEntrySha256": "ee584afb5fbaad5739054fdeca504732ef7994027f37b046936a07b0047666fd",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "441c6045ef0a71ed6172464c7ae4aade162dd25b47d03a28c8a7945573962969",
+      "beforeStatus": "complete",
+      "cellId": "confaz--protocolo-icms--pequeno",
+      "sampleId": "M20"
+    },
+    {
+      "afterEntrySha256": "4124f8c744c0a763f4f8748363953b58c708270aab9e07a0890c51fefce0c00b",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "0a754dcda16e974c5ae62ad428dcc90b9939f0480b959c34a1f5bf65f5f4beb9",
+      "beforeStatus": "complete",
+      "cellId": "dou--instrucao-normativa--pequeno",
+      "sampleId": "M23"
+    },
+    {
+      "afterEntrySha256": "b5bc15b5e69fc4f062438347dbdbac133635ac7dce9d4a94f9e7c1b73585b042",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "a8a6da4886b9359431aa8e73699d54fbc9fdd2989d9248ffecb9a7854690e962",
+      "beforeStatus": "complete",
+      "cellId": "dou--instrucao-normativa--medio",
+      "sampleId": "M24"
+    },
+    {
+      "afterEntrySha256": "6de3080e234fd8f7824cde6f8792e1162fa6c2d3309ba32b6935136ef2816ca3",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "c228adeb42c1d71add4bd75a10623a8780439c60ff69f9c0ded4e42109b5d2cf",
+      "beforeStatus": "complete",
+      "cellId": "dou--decreto--grande",
+      "sampleId": "M28"
+    },
+    {
+      "afterEntrySha256": "981ed3a767489d545bb57e1ad88735fe6b2a5ce0c6f405655f4a446ba05975d9",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "2954a29b1297084c65f8dd8373e9a4db3c1596a0bbe63353a9ccb784d332a38e",
+      "beforeStatus": "complete",
+      "cellId": "dou--portaria--pequeno",
+      "sampleId": "M29"
+    },
+    {
+      "afterEntrySha256": "28b37c939d658a761950bcd27c259ffd60678cf81f92db5009d6eef3efb49927",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "a09b2fd15e172ad6871ea30a7846a461c45f98e5ab22329f327d10a80294434a",
+      "beforeStatus": "complete",
+      "cellId": "dou--portaria--medio",
+      "sampleId": "M30"
+    },
+    {
+      "afterEntrySha256": "83c54dfe5c21e8eee22273b7c151ec3668e34ada0f05ad072d0758feaa341c57",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "b8506ac80e32336e8548463547e9816c574aa8c173adc5c307feafcbf652a9f8",
+      "beforeStatus": "complete",
+      "cellId": "dou--resolucao--pequeno",
+      "sampleId": "M32"
+    },
+    {
+      "afterEntrySha256": "778ea1fee137dbebb955fd0d0d992c0837a69e02af4a52e1e64160232f1ae098",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "7b47743c741af073d72449d3b226e8c5bc862e105477734f96ba23649386a592",
+      "beforeStatus": "complete",
+      "cellId": "dou--resolucao--pequeno",
+      "sampleId": "M33"
+    },
+    {
+      "afterEntrySha256": "8b97b4dfaa1fe39b2f5fd3791d5595f9135135002fc908646098d95de907d5a7",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "97b6f4ba895b17134caabc2429aaff520d59adeeab407da9f1097fc1c8acbd2a",
+      "beforeStatus": "complete",
+      "cellId": "dou--decreto--pequeno",
+      "sampleId": "M26"
+    },
+    {
+      "afterEntrySha256": "71d2eff917e0fe380f415c2a56f31659ef8b2007ac5b175ff032d7d9c5b6ad95",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "1bdaad28d4e21337d1b74a3cab3285d40f5647b24eea316f2459e359d716c6dc",
+      "beforeStatus": "complete",
+      "cellId": "confaz--convenio-icms--grande",
+      "sampleId": "http:M4"
+    },
+    {
+      "afterEntrySha256": "8f123092a6b35018938ea54ee59bd34d2189f8c3de3fcc35ef61f4c8b2068b25",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "eff994640b7fbbaffceb68822c1b1e380031ee2104b29127c4137c980c564ad7",
+      "beforeStatus": "complete",
+      "cellId": "dou--resolucao--grande",
+      "sampleId": "M34"
+    },
+    {
+      "afterEntrySha256": "7e91b0c6c40800435b251b258d9eb265cbf7c4e6b68cdcc16cbd7bd1e543450f",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "2bebae2cb1f58f96ed7e6a03a240e866cc0da8994b007f305e0128095d5618c2",
+      "beforeStatus": "complete",
+      "cellId": "planalto--lei--pequeno",
+      "sampleId": "M10"
+    },
+    {
+      "afterEntrySha256": "80affd79585dff48ac890fda9f35106499f18f6f800ac442c2703a2087334b86",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "793b46ca60e91fdb00e1948934dc3b806934ecc782024530e2720eb43f1d605a",
+      "beforeStatus": "complete",
+      "cellId": "planalto--lei--medio",
+      "sampleId": "M12"
+    },
+    {
+      "afterEntrySha256": "8b806e745f07d5c27dc630bd98f051d73edecac6fc994b3fa09c768e575bd4bf",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "3534008074038db972e18c8774994837d87dbfefad7d20f2de47f2ccb94fa946",
+      "beforeStatus": "complete",
+      "cellId": "planalto--lei--grande",
+      "sampleId": "http:M1"
+    },
+    {
+      "afterEntrySha256": "c691e26bd58954e530c1680afbecf8ccb55d58c0e2c6f32c8f8d13f5e89459af",
+      "afterStatus": "complete",
+      "beforeEntrySha256": "3684eeee6d20f1605a44c986a94104a12c8ba8addb47e6a4d32200fe8304aa37",
+      "beforeStatus": "complete",
+      "cellId": "rfb--instrucao-normativa--medio",
+      "sampleId": "rfb:141910"
+    },
+    {
+      "afterEntrySha256": "22e89568a9ae87530a907620f6ab9177ba4571ceb646366b539cfd3e5dd46c2d",
+      "afterStatus": "partial",
+      "beforeEntrySha256": "0f646da28c04a6e1443895c32c4c55717c3c251455714553df75ca4938ae2e07",
+      "beforeStatus": "partial",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno",
+      "sampleId": "ricms-art008"
+    },
+    {
+      "afterEntrySha256": "7bc5fb48c1da2bc5b0cad4b18cfc70c48dab11cd3ec2a8bb857e4648feaaeb0b",
+      "afterStatus": "partial",
+      "beforeEntrySha256": "391605e53e7bc704dffcd241a4aa954bb893a0d24a6deaa8a57ea0542c5209c7",
+      "beforeStatus": "partial",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno",
+      "sampleId": "ricms-art009"
+    },
+    {
+      "afterEntrySha256": "596d769b5029b7cbd2c33500572fccd8714e91001fcb8546a4ff52bf1afe0fa8",
+      "afterStatus": "partial",
+      "beforeEntrySha256": "868f06873b652f9f986537c44f2d55cb2eb43776dc4c260ddff26b317f1c985e",
+      "beforeStatus": "partial",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio",
+      "sampleId": "ricms-an2art039"
+    },
+    {
+      "afterEntrySha256": "950ca677fae5b791d946d6f9abd690d6c2f3dab3a08eb0c86f22b1a529d1e874",
+      "afterStatus": "partial",
+      "beforeEntrySha256": "5cc25c0076a9c2c108093e4ac9f17f0cd3eabe9da827ccc8c1b14eb6f9426125",
+      "beforeStatus": "partial",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio",
+      "sampleId": "ricms-an2art003"
+    }
+  ]
+}
