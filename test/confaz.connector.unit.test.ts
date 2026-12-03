@@ -1,3 +1,4 @@
+import { createServer } from 'node:http';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
@@ -638,4 +639,37 @@ test('validity end skips previous wordings on pages without paragraph classes', 
 
   assert.equal(until?.date.toISOString().slice(0, 10), '2026-12-31');
   assert.equal(extractEffectiveUntil('<p>Este convênio entra em vigor na data de sua publicação.</p>'), undefined);
+});
+
+test('CONFAZ uses the configured proxy for HTTPS without a direct fallback', async (t) => {
+  const targets: string[] = [];
+  const proxy = createServer();
+  proxy.on('connect', (request, socket) => {
+    targets.push(request.url ?? '');
+    socket.end('HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\nConnection: close\r\n\r\n');
+  });
+  await new Promise<void>((resolve) => proxy.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise<void>((resolve) => proxy.close(() => resolve())));
+  const address = proxy.address();
+  assert.ok(address && typeof address !== 'string');
+  const connector = new ConfazConnector({
+    proxyUrl: `http://fixture:private-fixture@127.0.0.1:${address.port}`,
+    requestSpacingMs: 0,
+  });
+  const context = {
+    sourceId: SOURCE_ID,
+    runId: '44444444-4444-4444-8444-444444444444',
+    attemptId: '55555555-5555-4555-8555-555555555555',
+    signal: AbortSignal.timeout(3000),
+  };
+  try {
+    const result = await connector.collect(context);
+    assert.match(JSON.stringify(result.metadata), /HTTP_PROXY/);
+    assert.doesNotMatch(JSON.stringify(result), /private-fixture/);
+  } catch (error) {
+    assert.equal((error as { metadata?: { route?: string } }).metadata?.route, 'HTTP_PROXY');
+    assert.doesNotMatch(JSON.stringify(error), /private-fixture/);
+  }
+  assert.ok(targets.length > 0);
+  assert.deepEqual([...new Set(targets)], ['www.confaz.fazenda.gov.br:443']);
 });
