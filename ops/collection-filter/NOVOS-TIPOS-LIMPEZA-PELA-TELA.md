@@ -4,7 +4,7 @@ Este guia é **separado** da rotina de regras (Guia 1). As duas coisas são dife
 
 | | Guia 1: rotina `apply-new-types` | Guia 2: tela do Filtro de Coleta |
 |---|---|---|
-| O que faz | Grava a regra de cada um dos 616 tipos | Apaga publicações **já guardadas** que a regra descarta |
+| O que faz | Grava a regra de cada um dos 615 tipos | Apaga publicações **já guardadas** que a regra descarta |
 | Apaga alguma coisa? | **Não. Nunca.** Só usa `/save`. | **Sim.** A exclusão é física, em lotes de até 500. |
 | Efeito | Vale para as coletas **futuras** | Vale para o **acervo existente** |
 | Quando usar | Primeiro | Depois, se e quando você decidir limpar o acervo |
@@ -40,7 +40,7 @@ Apaga **só** as publicações já guardadas de **um** Nome do ato.
 
 O botão **"Reaplicar filtro ao acervo"**, no topo da página, aplica **todas as regras da política** ao acervo de uma vez. Por isso é **mais amplo** do que os 545 tipos de exclusão. Ele também inclui:
 - **todas as regras de exclusão que já existiam** antes desta rotina, não só as novas;
-- **os tipos "Manter só se tiver termo tributário"**, tanto os 52 desta planilha quanto os que já existiam: as publicações deles **sem** termo tributário também entram na limpeza. Na Opção A, nada desses tipos é apagado.
+- **os tipos "Manter só se tiver termo tributário"**, tanto os 51 desta planilha quanto os que já existiam: as publicações deles **sem** termo tributário também entram na limpeza. Na Opção A, nada desses tipos é apagado.
 
 Use só se a prévia mostrar exatamente o que você quer apagar:
 

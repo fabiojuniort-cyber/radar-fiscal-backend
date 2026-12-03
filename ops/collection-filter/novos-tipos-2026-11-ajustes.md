@@ -4,6 +4,7 @@ Decisão do COORD pela regra do Fábio: **na dúvida, KEEP_IF_TAX_TERM**. Os tip
 
 - Planilha recebida (commit `1d674f8a`): 21 / 19 / 576 (KEEP_ALWAYS / KEEP_IF_TAX_TERM / EXCLUDE_UNLESS_STRONG).
 - Depois do ajuste: 19 / 52 / 545. São 33 tipos alterados, e o total continua em 616.
+- **02/12/2026:** a linha 6 ("658/2026") foi **retirada** da planilha por decisão da COORD. É um resto de extração, e o servidor recusa regra com esse nome (`invalid_direct_rule_name`). A planilha oficial fica com 615 linhas: 19 / 51 / 545.
 
 | # | Fonte | Seção | Tipo | Ocorrências | Antes | Depois | Motivo |
 |---:|---|---|---|---:|---|---|---|

@@ -364,6 +364,13 @@ interface Phase1Record {
 }
 interface Phase1State { version: 1; saved: Record<string, Phase1Record> }
 
+/** Erro do servidor para nome de ato sem conteúdo nominal (ex.: "96/2026"). */
+export const INVALID_NAME_ERROR = 'invalid_direct_rule_name';
+export function isInvalidNameError(e: unknown): boolean {
+  return e instanceof ApiError && e.status === 400
+    && (e.body as { error?: unknown } | null)?.error === INVALID_NAME_ERROR;
+}
+
 export async function runPhase1(ctx: Ctx, opts: { dryRun: boolean }) {
   const sheet = await loadSheet(ctx);
   const statePath = path.join(ctx.outDir, 'phase1.state.json');
@@ -373,6 +380,9 @@ export async function runPhase1(ctx: Ctx, opts: { dryRun: boolean }) {
   const pendingUnmatched = unmatched.filter((r) => !state.saved[r.key]);
   const dry: Array<Record<string, unknown>> = [];
   let saved = 0, skipped = 0, failed: string | null = null;
+  // Nomes recusados pelo servidor (invalid_direct_rule_name) são pulados e anotados;
+  // não entram no estado, então uma retomada tenta de novo (barato: um preview 400).
+  const invalidNames: Array<{ source: string; section: string; canonicalType: string; mode: string }> = [];
   // Um tipo salvo sai da fila aberta do servidor (requires_review=false) assim que o
   // inventário é recalculado; numa retomada ele aparece como "sem item vivo". O estado
   // local é a fonte para "já salvo", com ou sem item vivo.
@@ -400,6 +410,11 @@ export async function runPhase1(ctx: Ctx, opts: { dryRun: boolean }) {
       saved++;
       ctx.log(`[saved] ${m.row.source}/${m.canonicalType} ${m.row.mode} rev=${res.revision} preview=${p.count} ${Date.now() - t0}ms`);
     } catch (e) {
+      if (isInvalidNameError(e)) {
+        invalidNames.push({ source: m.row.source, section: m.row.section, canonicalType: m.canonicalType, mode: m.row.mode });
+        ctx.log(`[pulado] ${m.row.source}/${m.canonicalType}: nome inválido para regra (${INVALID_NAME_ERROR}); nada foi salvo para este tipo`);
+        continue;
+      }
       failed = `${m.row.source}/${m.canonicalType}: ${(e as Error).message}`;
       ctx.log(`[ERRO] ${failed} — interrompido; nada além disso foi enviado`);
       break;
@@ -410,14 +425,17 @@ export async function runPhase1(ctx: Ctx, opts: { dryRun: boolean }) {
     const records = Object.values(state.saved);
     await writeAtomic(path.join(ctx.outDir, 'phase1-report.csv'), toCsv(
       ['fonte', 'secao', 'tipo', 'modo', PREVIEW_COLUMN, 'blockedCompany', 'blockedOtherSource', 'revisao', 'resultado'],
-      records.map((r) => [r.source, r.section, r.canonicalType, r.mode, r.previewCount, r.blockedCompany, r.blockedOtherSource, r.revision, r.result])));
+      [...records.map((r) => [r.source, r.section, r.canonicalType, r.mode, r.previewCount, r.blockedCompany, r.blockedOtherSource, r.revision, r.result]),
+        ...invalidNames.map((r) => [r.source, r.section, r.canonicalType, r.mode, '', '', '', '', 'NOME_INVALIDO_PULADO'])]));
   }
-  ctx.log(`phase1 resumo: salvos=${saved} ja_salvos=${skipped} sem_item_vivo=${pendingUnmatched.length} erro=${failed ? 'sim' : 'nao'} dry_run=${opts.dryRun}`);
+  await writeAtomic(path.join(ctx.outDir, 'phase1-invalid-names.csv'), toCsv(['fonte', 'secao', 'tipo', 'modo', 'motivo'],
+    invalidNames.map((r) => [r.source, r.section, r.canonicalType, r.mode, INVALID_NAME_ERROR])));
+  ctx.log(`phase1 resumo: salvos=${saved} ja_salvos=${skipped} nomes_invalidos=${invalidNames.length} sem_item_vivo=${pendingUnmatched.length} erro=${failed ? 'sim' : 'nao'} dry_run=${opts.dryRun}`);
   ctx.log('nenhuma publicação foi apagada (rotina só usa /save)');
   let exitCode = 0;
   if (failed) exitCode = 1;
   else if (pendingUnmatched.length && !ctx.allowDivergences) { exitCode = 2; ctx.log('phase1: há linhas sem item vivo; rode plan e revise (ou --allow-divergences)'); }
-  return { saved, skipped, unmatched: pendingUnmatched.length, failed, dry, exitCode };
+  return { saved, skipped, invalidNames, unmatched: pendingUnmatched.length, failed, dry, exitCode };
 }
 
 // --------------------------------------------------------------------- CLI

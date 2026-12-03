@@ -82,12 +82,12 @@ test('URL base: https ou http somente em localhost', () => {
   assert.throws(() => assertBaseUrl('nao-e-url'));
 });
 
-test('planilha real de novos tipos: 616 linhas válidas, sem conflitos', () => {
+test('planilha real de novos tipos: 615 linhas válidas, sem conflitos', () => {
   const { rows, invalid } = parseSheet(readFileSync(new URL('../ops/collection-filter/novos-tipos-2026-11.csv', import.meta.url), 'utf8'));
   assert.equal(invalid.length, 0);
-  assert.equal(rows.length, 616);
+  assert.equal(rows.length, 615);
   const by = (m: string) => rows.filter((r) => r.mode === m).length;
-  assert.deepEqual([by('KEEP_ALWAYS'), by('KEEP_IF_TAX_TERM'), by('EXCLUDE_UNLESS_STRONG')], [19, 52, 545]);
+  assert.deepEqual([by('KEEP_ALWAYS'), by('KEEP_IF_TAX_TERM'), by('EXCLUDE_UNLESS_STRONG')], [19, 51, 545]);
   assert.equal(dedupeRows(rows).duplicates.filter((d) => d.kind === 'DUPLICATE_KEY_CONFLICT').length, 0);
 });
 
@@ -169,6 +169,31 @@ test('fase 1: tipo já salvo que saiu da fila aberta conta como já salvo na ret
   const again = await runPhase1(ctx, { dryRun: false });
   assert.deepEqual([again.saved, again.skipped, again.unmatched, again.exitCode], [0, 2, 0, 0]);
   assert.deepEqual(posts, []);
+});
+
+test('fase 1: nome inválido (invalid_direct_rule_name) é pulado e anotado, sem interromper', async () => {
+  const posts: string[] = [];
+  const client: ApiClient = {
+    get: async () => ({ inventory: { status: 'READY' }, items: [item('A'), { ...item('96/2026'), normalized_type: 'NOME NAO IDENTIFICADO' }, item('C')] }),
+    post: async (p, body) => {
+      const t = (body as { canonicalType: string }).canonicalType;
+      posts.push(p.split('/').pop() + ':' + t);
+      if (t === '96/2026') throw new ApiError(400, { error: 'invalid_direct_rule_name' }, 'HTTP 400');
+      return p.endsWith('/preview') ? prev(1) : { revision: 5, deletedCount: 0, historicalPurgeRequired: true };
+    },
+  };
+  const { ctx, logs } = fakeCtx(client, HEADER + '\ndou;DO3;A;1;KEEP_ALWAYS;g\ndou;DO3;96/2026;1;EXCLUDE_UNLESS_STRONG;g\ndou;DO3;C;1;EXCLUDE_UNLESS_STRONG;g\n');
+  const r = await runPhase1(ctx, { dryRun: false });
+  assert.deepEqual([r.saved, r.invalidNames.length, r.failed, r.exitCode], [2, 1, null, 0]);
+  assert.deepEqual(posts, ['preview:A', 'save:A', 'preview:96/2026', 'preview:C', 'save:C']);
+  assert.ok(logs.some((l) => l.startsWith('[pulado] dou/96/2026')));
+  assert.ok(logs.some((l) => l.includes('nomes_invalidos=1') && l.includes('erro=nao')));
+  assert.ok(readFileSync(path.join(ctx.outDir, 'phase1-invalid-names.csv'), 'utf8').includes('96/2026;EXCLUDE_UNLESS_STRONG;invalid_direct_rule_name'));
+  assert.ok(readFileSync(path.join(ctx.outDir, 'phase1-report.csv'), 'utf8').includes('NOME_INVALIDO_PULADO'));
+  // Qualquer outro 400 continua interrompendo.
+  const other: ApiClient = { get: client.get, post: async () => { throw new ApiError(400, { error: 'invalid_direct_rule' }, 'HTTP 400'); } };
+  const r2 = await runPhase1(fakeCtx(other, HEADER + '\ndou;DO3;A;1;KEEP_ALWAYS;g\ndou;DO3;C;1;KEEP_ALWAYS;g\n').ctx, { dryRun: false });
+  assert.deepEqual([r2.saved, r2.exitCode], [0, 1]);
 });
 
 test('fase 1 --dry-run: só previews, para todos os modos', async () => {
