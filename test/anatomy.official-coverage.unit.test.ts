@@ -565,7 +565,7 @@ test('E9-M1 non-RFB acceptance: right digest/engine/cell on a complete reading i
   assert.equal(samplesBaseline(real).samples.length, nonRfb.length, 'partial notes do not drop samples from the baseline');
   const mx = buildMatrix(real);
   for (const id of ['confaz--convenio-icms--grande', 'confaz--ajuste-sinief--grande', 'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno', 'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio']) {
-    const hasPartial = id === 'confaz--convenio-icms--grande';
+    const hasPartial = id === 'confaz--convenio-icms--grande' || id === 'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio';
     const c = mx.cells.find((x) => x.id === id)!; assert.deepEqual([c.status, c.complete, c.accepted, c.partialSamples.length > 0], ['covered', true, true, hasPartial], id);
   }
 });
