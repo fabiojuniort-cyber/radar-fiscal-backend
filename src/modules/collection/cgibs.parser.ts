@@ -128,6 +128,21 @@ function publicationDate(value: string): Date | undefined {
   return undefined;
 }
 
+function dateForAct(context: string, title: string, heading = ''): Date | undefined {
+  const published = publicationDate(context);
+  if (!published) return undefined;
+
+  const formal = formalAct(title);
+  if (!formal.actType || !formal.actNumber) return published;
+
+  const headingAct = formalAct(heading);
+  const sameHeading = headingAct.actType === formal.actType &&
+    headingAct.actNumber !== undefined && equivalentActNumber(headingAct.actNumber, formal.actNumber);
+  const actDate = parseCgibsDate(title) ?? (sameHeading ? parseCgibsDate(heading) : undefined);
+  // A publication marker earlier than the act cannot establish its publication date.
+  return actDate && published < actDate ? undefined : published;
+}
+
 function effectiveDate(value: string): Date | undefined {
   const patterns = [
     /(?:in[ií]cio\s+da\s+vig[eê]ncia|vig[eê]ncia|produz(?:indo)?\s+efeitos?)\s*(?:em|a\s+partir\s+de|:)\s*([^\n.;]+)/i,
@@ -440,7 +455,7 @@ function descriptorFromArtifact(
   const version = officialVersion(`${title} ${section ?? ''}`);
   const docFamily = documentFamily(title, family, section);
   const externalId = stablePath(absolute);
-  const publishedAt = publicationDate(anchor.context);
+  const publishedAt = dateForAct(anchor.context, title, heading);
   const effectiveAt = effectiveDate(anchor.context);
 
   const statusContext = `${title} ${section ?? ''}`;
@@ -533,7 +548,7 @@ export function parseCgibsDetailPage(
   if (!title) return { documents: [], pageLinks: [] };
   if (family === 'NEWS' && !operationalNews(title)) return { documents: [], pageLinks: [] };
 
-  const publishedAt = publicationDate(parsed.pageText);
+  const publishedAt = dateForAct(parsed.pageText, title);
   const effectiveAt = effectiveDate(parsed.pageText);
   const formal = formalAct(title);
   const actType = formal.actType ?? familyActType(family, title);

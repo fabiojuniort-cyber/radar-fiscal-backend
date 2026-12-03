@@ -1132,16 +1132,66 @@ async function linkRunPublication(
     .execute();
 }
 
+// CGIBS can correct a publication date on the same official artifact. The
+// historical identity remains pinned until an independently authorized repair.
+async function findCgibsDateCorrection(
+  trx: Transaction<DB>,
+  input: PersistPublicationInput,
+): Promise<string | undefined> {
+  const candidate = input.publication;
+  const basis = candidate.identityBasis;
+  if (candidate.identityStrength !== 'STRONG' || basis.agency !== 'CGIBS' ||
+      !basis.actType || !basis.actNumber || !basis.publishedOn || !candidate.externalId ||
+      candidate.originMetadata.officialUrlGranularity === 'PAGE') {
+    return undefined;
+  }
+
+  const linked = await trx.selectFrom('publication_origins as o')
+    .innerJoin('sources as s', 's.id', 'o.source_id')
+    .innerJoin('publications as p', 'p.id', 'o.publication_id')
+    .select(['p.id', 'p.identity_basis'])
+    .where('o.source_id', '=', input.sourceId)
+    .where('s.connector_key', '=', 'cgibs')
+    .where('o.external_id', '=', candidate.externalId)
+    .where('o.official_url', '=', candidate.officialUrl)
+    .where(sql<boolean>`o.metadata->>'officialUrlGranularity' IS DISTINCT FROM 'PAGE'`)
+    .where('p.identity_strength', '=', 'STRONG')
+    .where('p.identity_hash', '!=', candidate.identityHash)
+    .forUpdate('p')
+    .executeTakeFirst();
+
+  const previous = metadataRecord(linked?.identity_basis);
+  if (!linked || !previous || previous.version !== basis.version ||
+      previous.scope !== basis.scope || previous.uf !== basis.uf ||
+      previous.agency !== basis.agency || previous.actType !== basis.actType ||
+      previous.actNumber !== basis.actNumber || typeof previous.publishedOn !== 'string' ||
+      previous.publishedOn === basis.publishedOn) {
+    return undefined;
+  }
+  return linked.id;
+}
+
 export async function persistPublication(
   trx: Transaction<DB>,
   input: PersistPublicationInput,
 ): Promise<PersistPublicationResult> {
   await upsertCollectionItem(trx, input);
 
-  const publication = await getOrCreatePublication(
-    trx,
-    input.publication,
-  );
+  const correctionId = await findCgibsDateCorrection(trx, input);
+  const publication = correctionId
+    ? { publicationId: correctionId, inserted: false }
+    : await getOrCreatePublication(trx, input.publication);
+  const observed = input.publication;
+  const versionPublication = correctionId
+    ? {
+        ...observed,
+        // Version the new source observation once even if the bytes are unchanged.
+        contentHash: createHash('sha256')
+          .update(JSON.stringify(['cgibs-publication-date-v1', observed.contentHash, observed.publishedOn]))
+          .digest('hex'),
+        metadata: { ...observed.metadata, cgibsObservedPublishedOn: observed.publishedOn },
+      }
+    : observed;
 
   await upsertOrigin(
     trx,
@@ -1152,7 +1202,7 @@ export async function persistPublication(
   const version = await getOrCreateVersion(
     trx,
     publication.publicationId,
-    input.publication,
+    versionPublication,
     publication.inserted,
   );
 
