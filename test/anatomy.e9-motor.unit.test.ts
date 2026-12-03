@@ -112,6 +112,9 @@ test('R7 CONFAZ legacy titles must settle the same number and year at the start 
       '<p><span class="A1-1TituloAcordo"></span>' + competing + '</p>'];
     for (const altered of [title + title + article, ...competingBlocks.map(block => title + block + article),
       article + title, title.replace('TituloAcordo', 'TextoAcordo') + article,
+      title.replace(/\d+(?=\/|,)/u, '999') + article,
+      title.replace(/AJUSTE SINIEF|PROTOCOLO ICMS/u,
+        expected!.startsWith('AJUSTE') ? 'PROTOCOLO ICMS' : 'AJUSTE SINIEF') + article,
       title.replace(/20\d\d/u, '2026') + article]) {
       assert.equal(prepareOfficialAct('CONFAZ', 'synthetic', wrap(altered), expected!), null);
     }
@@ -298,7 +301,7 @@ test('R5 Planalto preserves ordinal-only strike and restores anchored article in
 test('R7 Planalto prohibits standalone repeal placeholders with editorial suffixes only', () => {
   const title = 'LEI Nº 100, DE 1 DE JANEIRO DE 2026';
   const html = '<html><body><p>Casa Civil</p><p>' + title + '</p><p>Art. 1º Disposições gerais:</p>'
-    + '<p>I - ( revogado ); (Redação dada pela Lei nº 14.430, de 2022)</p>'
+    + '<p class="Artart">I - ( revogado ); (Redação dada \r\n\t pela Lei nº 14.430, de 2022)</p>'
     + '<p>II – (Revogado pela Lei Complementar nº 214, de 2025) Produção de efeitos</p>'
     + '<p>III - A regra do art. 8º (Revogado pela Lei nº 14.430) servirá como referência.</p>'
     + '<p>IV - (Revogado pela Lei nº 14.430) O prazo é de vinte dias.</p>'
@@ -313,6 +316,18 @@ test('R7 Planalto prohibits standalone repeal placeholders with editorial suffix
   ]);
   assert.equal(devices.filter(part => part.contextReasons.includes('planalto_repealed_placeholder')).length, 4);
   assert.ok(devices.every(part => part.legalStatus === 'unknown'));
+});
+
+test('R8 recognizes the four remaining M12 standalone repeal placeholders', () => {
+  const bytes = readFileSync(new URL('../ops/anatomy/official-identification/manual/M12.html', import.meta.url));
+  const html = new TextDecoder('windows-1252').decode(bytes);
+  const result = typedPortal('PLANALTO', html, 'LEI Nº 9.718, DE 27 DE NOVEMBRO DE 1998');
+  for (const id of ['part-59', 'part-64', 'part-95', 'part-99']) {
+    const part = result.parts.find(candidate => candidate.id === id);
+    assert.equal(part?.context, 'prohibited', id);
+    assert.ok(part.contextReasons.includes('planalto_repealed_placeholder'), id);
+    assert.equal(part.legalStatus, 'unknown', id);
+  }
 });
 
 test('R6 RFB corroborates bare ordinals without promoting historical versions or crossing devices', () => {

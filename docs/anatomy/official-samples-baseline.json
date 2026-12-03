@@ -4,225 +4,260 @@
       "id": "ricms-an1art041",
       "sha256": "ae7aaccb5dde46068ad3a5d5d8cd60188b116889ff0e88a388ae0e1254c5cd84",
       "profile": "SEFAZ-SP-PORTAL",
-      "outputHash": "75733966e749c5a5871be94734735166c9bbe1675650d706c079f45c34be69c1",
+      "outputHash": "adc1120464d2ea5d5cfea6257d374c3f5c92e4422be241b306f80d104cef2df5",
       "chars": 33383
     },
     {
       "id": "ricms-an2art003",
       "sha256": "fd16792a05c9f20a634793dc252fd533c12a85c2dd12c17c270b48d540a3f90f",
       "profile": "SEFAZ-SP-PORTAL",
-      "outputHash": "d6dd2f42020216977d26cda081389ff3f51b727c5a1f63461610f804a3b1d496",
+      "outputHash": "4c4a9d967fbe3e77a9f7e8cabe1dccd1468c619463cad1e64ef483f400fa8455",
       "chars": 20457
     },
     {
       "id": "ricms-an2art039",
       "sha256": "301757693f21db5ad8fd2f0435a5438972587952ce57b2bbcb8830eefcafcadb",
       "profile": "SEFAZ-SP-PORTAL",
-      "outputHash": "ba6bf4ea0617390a3cd1b9f6de10b4a47c538744f2842d41efddb3e3c597e74d",
+      "outputHash": "34c7998f800fd0bf516f6560252a0391692c3549f8b716f00f52b35a393a5424",
       "chars": 12616
     },
     {
       "id": "ricms-art007",
       "sha256": "11c270fb39eb726b603fe2366405fef2324b3c229ec967cfea04e5ddb5d7dfb8",
       "profile": "SEFAZ-SP-PORTAL",
-      "outputHash": "1ecee766dfa59f149bef8c9a905eca15a0dadedd48d4b8907892483e1c1fd406",
+      "outputHash": "190388f11cdd7f5ce0bd1e262ad464b14ef748213559c4fbc2a25a7e5ad5be07",
       "chars": 11628
     },
     {
       "id": "ricms-art008",
       "sha256": "992acb77fa739bb72e42f4bc7f4bbb698eda370403fc1658461d4342afeb001d",
       "profile": "SEFAZ-SP-PORTAL",
-      "outputHash": "51dc74b82b9ccd42fc9daf83cd17f27f3f6ff008381fc6c62c87323145d62992",
+      "outputHash": "130ce561f41345fbcb5259b03c61a3158d4c2df9d98f8e3a1f3e3dd0d8560bdb",
       "chars": 3219
     },
     {
       "id": "ricms-art009",
       "sha256": "12b04f67c9b81d6e272180d5e51375696133fa0c46eb13698ad33dad59a0b0b0",
       "profile": "SEFAZ-SP-PORTAL",
-      "outputHash": "964a060f88741a1794e3f2c8e1e49080b0fddf30bc16d4bc072786a52a7d04dc",
+      "outputHash": "40ff483817d02571c3a35e34a91acea319656fb9c3ac4071aca45fa1e626ac1b",
       "chars": 3340
     },
     {
       "id": "lei-10637-2002-atualizada",
       "sha256": "8b3ccac420436c491d89df580991c859584987f0fbd9dff744bc2a381b3d3d55",
       "profile": "NORMAS-LEG",
-      "outputHash": "3063e46fbf246e29250639d29a7f309cfd64de5ccd9a918afce90b65644f2497",
+      "outputHash": "dd3436a6c144992970e4858c196bdc629737506cd08ae69f6f7523a182b2d8db",
       "chars": 74715
     },
     {
       "id": "lei-10833-2003-atualizada",
       "sha256": "c5ca0d93e92a5f53c3922a21aad2a606bae78cbc53374af614db3e255581feae",
       "profile": "NORMAS-LEG",
-      "outputHash": "043776cfe535ec5de145ff473a97ce7d2bc9425c8cf17e76fb30caab399afde6",
+      "outputHash": "c848fdda71747baa993b95834b61867daea16e00f0fb58a65cd0c394d2933cca",
       "chars": 167570
     },
     {
       "id": "M10",
       "sha256": "1bfb6dabc79c5523fd697f4d598e7171be9a0ab694d92423018c71f91bf654bf",
       "profile": "PLANALTO",
-      "outputHash": "ab705d2bea595db031b5c9f5f50d83e8359dd5d34b3277e7db0d111769050512",
+      "outputHash": "b4f79d8ecbe57c1943b1ff948ec5a8a6abab63cbdf71c161425e4977ebcc96e7",
       "chars": 9391
     },
     {
       "id": "M12",
       "sha256": "5776d1bbd28af7567b3a1d29c385142cd5b37bce8551ae8119a1c120392c6a7f",
       "profile": "PLANALTO",
-      "outputHash": "c09232fb434e8d1f2898e5811893f6f24a3fda7f4231e8ad2113a094b65550e9",
+      "outputHash": "e7d4d25c699f3b884ef04f2da458821e3117076187f1c9abc4f623705afe2700",
       "chars": 34582
     },
     {
       "id": "M14",
       "sha256": "13bdf6fd9bbb466bea42f81cd1017969d5ac02ba5fbd333ed8ce60620afacb93",
       "profile": "CONFAZ",
-      "outputHash": "0b9074563dc1eb736e091fc109c53c9c0220d76015c273c3a462a9eff722b26d",
+      "outputHash": "e09edf0f501673f319a4e190933f7c7b4317eac21c62fcf9d869c8dc7e093f16",
       "chars": 1657
     },
     {
       "id": "M16",
       "sha256": "2732a2e1422a8197d560ee94745a0402ced487ee712cbf7e9d934882347c1188",
       "profile": "CONFAZ",
-      "outputHash": "a5ddd828615cd92d70c75367c74b7b1f47091fb896c5eac9c8cee12670d33166",
+      "outputHash": "107e066195bb872cb00af50150c9fe2c100b5df5c56ccf66f0b3d1f5e271c532",
       "chars": 1814
     },
     {
       "id": "M18",
       "sha256": "f74457bdd4879560bb17d445eb5110091f356443929839f9d0c4a031c0032862",
       "profile": "CONFAZ",
-      "outputHash": "8ca9bcd0fd7f0dfe25b0de62b397de46d048793be250050c55600e04a547af85",
+      "outputHash": "62a0dc9bf151c4ec06689489b88965e31ed8ea40c9c62efa3784eb5c4bf2c173",
       "chars": 1318
     },
     {
       "id": "M19",
       "sha256": "4253e31bedb7582f55fc553b3a887a986f97f49818e747ab04448a18cd32574b",
       "profile": "CONFAZ",
-      "outputHash": "f3a1cfd08f631424219aadb9bba593b597ebbbaec0e265e8ebbb22d08100b14c",
+      "outputHash": "474e9dddf80796a73b4e58ccf89773be3479cd913753cde2c1d54c92a51062be",
       "chars": 60404
     },
     {
       "id": "M20",
       "sha256": "6c09825912e536fd224b41437de777afd3f5eb289ac80d5b501b00fd59929a50",
       "profile": "CONFAZ",
-      "outputHash": "139542c3b7557eeaa5dce74951709b22ad2f97f581335a8adfabce36bb431c8d",
+      "outputHash": "e07a8fc5e69cf817d8207dda56163ed6168fe7ad93e7af87ad8d357249636235",
       "chars": 1244
     },
     {
       "id": "M21",
       "sha256": "29ae2cb3dcf233ff62c41cecb8e78a338c60c63c5796624da46809a6a2744d5c",
       "profile": "CONFAZ",
-      "outputHash": "83c0cb1c9d2b199f75c6d742960e872c52255848e3777d85f43dddbad1b627bd",
+      "outputHash": "70ccc86553f805477b78f75f8b225d0b6b63c48f678325ebdea7a2fd7aa855fe",
       "chars": 7899
     },
     {
       "id": "M23",
       "sha256": "31b1b1f969813af9eba6dbac0f3781d6bbdc59a5b2f3af42ec30db291974d7a8",
       "profile": "DOU",
-      "outputHash": "9412c11a4ccd334abfde212092e814fae6f07a589d04141fc12e056e9db2bfcf",
+      "outputHash": "34e467ebb5ddddb66b81f6f4aee4cc713f4d8f78d0635028cc566d195f4d25a3",
       "chars": 2056
     },
     {
       "id": "M24",
       "sha256": "2196ec600f9a1cff11047da3c467261168a1b79cd577126e3ec3e3280f206a10",
       "profile": "DOU",
-      "outputHash": "d03340926aee6f9d218a00815812eded1f41954f46c938c9b2f7f9b7729ccfa8",
+      "outputHash": "27dd5520b434f4a8f898d016a91a5f84212b0300b18f0408879308ab14dfe755",
       "chars": 29447
     },
     {
       "id": "M25",
       "sha256": "f6fd18d1a8ea0926f1329cde48ccec6f9c251f7cee451980312d7fbd59f842c7",
       "profile": "DOU",
-      "outputHash": "2417c1636d2f3066a624c219d55d5b66d762f3f714e0ffc6b895de68f0ed2873",
+      "outputHash": "845b5d908663a192aabc688b908caa1926a2ee4390a5651e06d4afbf15ca189c",
       "chars": 1006011
     },
     {
       "id": "M26",
       "sha256": "92cb1dff9ffc240ec1c715e063a9461d4b703da4da3654fc7fce96318f5b35d4",
       "profile": "DOU",
-      "outputHash": "e3ab8ace4bdd8f9ed255cc3469c120f9e796250b49fc546317df08fe15c4cb0d",
+      "outputHash": "2c21b47d7936b921db3c7a8a8ed9d406d451f4a2bf883ab1bab91d7f49a6225d",
       "chars": 7580
     },
     {
       "id": "M28",
       "sha256": "a77a1e4e1d092ef86a3851389e6d2eae29af603b85d5e0099d099716bb5469f4",
       "profile": "DOU",
-      "outputHash": "590e0c1a646a34b5df65a9f226e82b4121a1d98753987ae0b859d8e3e8a0763b",
+      "outputHash": "2428e76b909ef7dee0216b914659773b4e4e190d46118bf75a5817fbbd076d70",
       "chars": 1162423
     },
     {
       "id": "M29",
       "sha256": "d2ca1bf2b076f678fd8e1a50554525dada0e19022d2769a8b780c6a8b1527896",
       "profile": "DOU",
-      "outputHash": "afc748f3509d9f24c75e9a9aacaeed62a69e0d179f9a4c358a49dc101adbcf7f",
+      "outputHash": "6fc7f05c8ed48e34b098a0ab230a17728833dc9b779469d6dac1a423dae8b988",
       "chars": 4833
     },
     {
       "id": "M30",
       "sha256": "3629a9eb77320633d92d9d12b1d626faef2ac46627dcd3f49e75aef86a1d3a31",
       "profile": "DOU",
-      "outputHash": "94b376181554a11bc8ac358eb67258e1bd0461762b6191e5fa7bcd33cefaf3de",
+      "outputHash": "cbd8e7e3e91d922d1c2b2408eb2128e2b3fb342434e3e4313b67e374eda7e308",
       "chars": 20539
     },
     {
       "id": "M32",
       "sha256": "866bd1e26cfdbf15bd706f442b5f807cf6e3fb19109efc860f75b9ac957daa0d",
       "profile": "DOU",
-      "outputHash": "e845f300bf514ba3482766fa4f13d953b91b84643119d669b49eda8ee866ae5e",
+      "outputHash": "586b81a082aa04a50cf74dbdff85ffaf009b469c04786931798d9cc56d7fe1f3",
       "chars": 2255
     },
     {
       "id": "M33",
       "sha256": "3d3c25f4310982087e0e95a74923a86701775e0280a300bac396503d2e1156b3",
       "profile": "DOU",
-      "outputHash": "a9a75f1dd57759ed7b9e7bd234ca05b5768d52a6c7d9ff5bffb40b3c735dfdaa",
+      "outputHash": "562796d2e822d8231d3d4f823ada3b580e4a25b3c87958b74701d8978383361a",
       "chars": 1164
     },
     {
       "id": "M34",
       "sha256": "1b5b23ccbf7b97d94b020118a4106f06993454f9ea026562bbbb2bb7b1372642",
       "profile": "DOU",
-      "outputHash": "c87f8ada6171dc7f8e0f4407063e19cd68e44ae0674789e40cb8d5dd5b7ecb96",
+      "outputHash": "473e9ee9db0bba09503c0e8d1f9b9ab9a1bab9152ddc8d6ad9bff25805c9e599",
       "chars": 338990
     },
     {
       "id": "M5",
       "sha256": "e4481fcdb285c3bebb6b5e962ddeadb9099abbb02de357eaf3b99aa314c96052",
       "profile": "CONFAZ",
-      "outputHash": "be098b8ff878f10463e1886fc67b4b9a94da7076ec8a5d7948777f1a0dbcbda6",
+      "outputHash": "4723b5d99999d6823ee6a9fb0d2247ed2ed7b811897ccb0174fc22986658faf8",
       "chars": 112229
     },
     {
       "id": "http:M1",
       "sha256": "fcab62384ebd6846157afefe13e82dbf313b435c26cc2605b284d98aaa613f36",
       "profile": "PLANALTO",
-      "outputHash": "d16e6f0fce8efc9fadf0f0d3b39fd072c19cdbfac690abd7ae640775c7642efe",
+      "outputHash": "eac0051c81403729a2bc60096f3766f9c8713a23909e50568b7e7dcdd880095e",
       "chars": 114163
     },
     {
       "id": "http:M2",
       "sha256": "25b7fc2de4c59dde7e2bd1fe88ac56d8285276c1f5b856e5ea3533d88315b7e9",
       "profile": "PLANALTO",
-      "outputHash": "f29244ef484de6b3c8d18373f195e1414647a86272e8255b7abc732be8aa4add",
+      "outputHash": "18c93931d35fe34e089dd224be580be0d4edb3822d4865a3d73400c0b906e0c7",
       "chars": 256474
     },
     {
       "id": "http:M3",
       "sha256": "ae6540b124d1be3653d8ec46ce98be0de93c07d8cd457f1107d0cafe90f0d23a",
       "profile": "CONFAZ",
-      "outputHash": "1d8e89e354db9e82731f302177d4bf17d496a821d081415f482575307d619905",
+      "outputHash": "18eb5727d7bd58a1574ecc8bf821d4251910c021ef161edf23d684bcc1f29775",
       "chars": 325058
     },
     {
       "id": "http:M4",
       "sha256": "3573ee7d0738f092574804746828a2b57f051598756ba58a4da81a9931541e13",
       "profile": "CONFAZ",
-      "outputHash": "7532cab5f9e2c5dcd14d45721a73e74ad334ab5cce49c026ed5a99cf39abd6db",
+      "outputHash": "6b770f1061cd4edce37b156b50b95ebb5bad1ae22f8646cdbd1fc29a3b7e1d67",
       "chars": 54704
     },
     {
       "id": "http:M5",
       "sha256": "9d32839ced73cf52080bbac160e96f8f7a7155fe385c6486fc2e7fb0e9521038",
       "profile": "CONFAZ",
-      "outputHash": "073b1afc9441b21056949f4e7c8cdde2c8a73b9ee7220f676562a6ca86d3bef1",
+      "outputHash": "56260e5ad781015028f5e7b514979d4f940461440422bfaafe9119ba4bcf5d1f",
       "chars": 112225
+    },
+    {
+      "id": "r8:confaz-cv100-1997",
+      "sha256": "d61801f3457ef719feef80a8c4b8e197950cdb8fc4d2b41fb6678c821df08248",
+      "profile": "CONFAZ",
+      "outputHash": "402b740ae860e27d6cd1f86dacdceed584721a0fd58a26aaa01e2f404826dc0e",
+      "chars": 30590
+    },
+    {
+      "id": "r8:confaz-aj002-2009",
+      "sha256": "9fa82c4ef14760e348fa951c59b5811260c8580b94f2503effa65cd37b600f70",
+      "profile": "CONFAZ",
+      "outputHash": "523e17c0b24277f8e7eb3ad11a733cf15fadfc1125b594076d71cfb616f7b730",
+      "chars": 41815
+    },
+    {
+      "id": "r8:confaz-pt014-2006",
+      "sha256": "2806249e1bd3192885e527bea19a7109144bc862f546084f8b98893aefaa6229",
+      "profile": "CONFAZ",
+      "outputHash": "f376f49180f4091ad03399a21456c742035b024e7f9f0548fced914c3509b71f",
+      "chars": 13935
+    },
+    {
+      "id": "r8:confaz-pt041-2008",
+      "sha256": "64c2bf5feee78146665917fd8def9cda3c196f1fc87f077277cda1446057ee92",
+      "profile": "CONFAZ",
+      "outputHash": "11b3600c6ffcf2ef05f046eb99eb150c1cf67f1766e534a0c045e8995be75db9",
+      "chars": 66450
+    },
+    {
+      "id": "r8:ricms-an1art014",
+      "sha256": "2f1457ed10fa35fee2dbe38794c78656cd8aa9f1a239c572e5c799fd510fcaea",
+      "profile": "SEFAZ-SP-PORTAL",
+      "outputHash": "aaa98bc3e060cf00def3cc799dd16109865b52798b283b9f035563653349181a",
+      "chars": 23741
     }
   ]
 }

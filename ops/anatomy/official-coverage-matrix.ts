@@ -388,6 +388,14 @@ type SefazSampleMeta = { id: string; url: string; finalUrl: string; sha256: stri
 const SEFAZ_MANUAL_DIR = join(ROOT, 'manual-inbox', 'sefaz-sp');
 const SEFAZ_MANUAL_COMMIT = '7c5271a5efb0b953bf10cd9b47effe86ebc83bd8';
 const SEFAZ_LOCAL_PROVENANCE = 'sefaz_sp_portal_local_preparation_only';
+const R8_INBOX = 'ops/anatomy/official-identification/manual-inbox/r7';
+const R8_CAPTURES = [
+  ['confaz-cv100-1997', 'Convênio ICMS', 'CONVÊNIO ICMS 100/97'],
+  ['confaz-aj002-2009', 'Ajuste SINIEF', 'AJUSTE SINIEF 2/09'],
+  ['confaz-pt014-2006', 'Protocolo ICMS', 'PROTOCOLO ICMS 14/06'],
+  ['confaz-pt041-2008', 'Protocolo ICMS', 'PROTOCOLO ICMS 41/08'],
+  ['ricms-an1art014', 'Decreto consolidado (RICMS/2000), artigo', ''],
+] as const;
 
 function corroborateSefazSample(meta: SefazSampleMeta, regionSha256: string): boolean {
   const evidence = meta.manualCorroboration;
@@ -556,6 +564,28 @@ export function collectSamples(baseline: BaselineEntry[] = loadBaseline(), accep
     const cfSample: Sample = { ...base, layout, chars: rd.chars, actChars, provisional: true, size: actChars === null ? null : sizeOf(actChars), stages: { captured: true, identified: true, read: true, validated: ok, accepted: false }, profile: 'CONFAZ',
       outputHash: rd.outputHash, evidence: ok ? ['docs/anatomy/official-samples-baseline.json', 'test/anatomy.official-coverage.unit.test.ts'] : [], notes: [...rd.invariants] };
     assessNonRfb(cfSample, rd); out.push(cfSample);
+  }
+  const inbox = join(ROOT, 'manual-inbox', 'r7');
+  const manifest = readFileSync(join(inbox, 'MANIFEST.csv'), 'utf8').split(/\r?\n/u);
+  for (const [file, type, title] of R8_CAPTURES) {
+    const rows = manifest.filter(line => line.startsWith(file + '.html,'));
+    if (rows.length !== 1) throw new SampleIntegrityError(file + ': expected exactly one R8 manifest entry');
+    const [, length, sha256, url] = rows[0]!.split(',');
+    const id = 'r8:' + file;
+    const bytes = verifiedBytes(join(inbox, file + '.html'), { bytes: Number(length), sha256: sha256! }, id);
+    const html = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    const source = title ? 'CONFAZ' : 'SEFAZ-SP-PORTAL';
+    const officialAct = title ? prepareOfficialAct('CONFAZ', id, html, title) : null;
+    if (title && !officialAct) throw new SampleIntegrityError(id + ': unproven act region');
+    const sp = title ? null : prepareSefazSpPortalPage({ resourceId: id, url: url!, bytes });
+    const rd = sp ? readWith(source, id, sp.html, { sefazSpPortal: sp }) : readWith(source, id, html, { officialAct });
+    const chars = officialAct?.chars ?? rd.chars;
+    const sample: Sample = { id, source, type, layout: sp ? LAYOUT.SP_PORTAL_HTML : LAYOUT.CONFAZ_HTML,
+      chars: rd.chars, actChars: chars, size: sizeOf(chars), sha256: sha256!, bytes: bytes.length,
+      stages: { captured: true, identified: true, read: true, validated: locked(id, sha256!, source, rd), accepted: false },
+      profile: source, diagnostic: null, outputHash: rd.outputHash, notes: rd.invariants, evidence: [R8_INBOX + '/MANIFEST.csv'] };
+    assessNonRfb(sample, rd);
+    out.push(sample);
   }
   return out;
 }

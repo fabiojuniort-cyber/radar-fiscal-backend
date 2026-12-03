@@ -1,0 +1,331 @@
+{
+  "baseEngine": "e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+  "candidateEngine": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+  "equivalence": [
+    {
+      "id": "rfb:108391",
+      "verdict": "equivalent",
+      "neutralSha256": "1b686f815ae3c193f1b1b096450317c05a5206abdd6210df595070a84e6d35bc"
+    },
+    {
+      "id": "rfb:115131",
+      "verdict": "equivalent",
+      "neutralSha256": "b0cc1786dfbed5aad8d5be13b405c7789c8bead5d30925b2dab23bb8b5e5b171"
+    },
+    {
+      "id": "rfb:127905",
+      "verdict": "equivalent",
+      "neutralSha256": "231fa365548b6e2b617c017a2677c4bda160b7620912aa3d3e05e7e119f0fd05"
+    },
+    {
+      "id": "rfb:133898",
+      "verdict": "equivalent",
+      "neutralSha256": "7298db6b1a2ec57bcb4840cbd255e0c03af1ceefba00661626b7f0d633174e25"
+    },
+    {
+      "id": "rfb:141910",
+      "verdict": "equivalent",
+      "neutralSha256": "5124449236d80f9c631f9b7316f80d8755160b44be6590ace601d9578a08b90f"
+    },
+    {
+      "id": "rfb:104314",
+      "verdict": "equivalent",
+      "neutralSha256": "2c13d807273670d87e8c1cab0a739a49c28806364fbfc81cf38f882a002dc1d1"
+    },
+    {
+      "id": "rfb:116968",
+      "verdict": "equivalent",
+      "neutralSha256": "127fd567e4d111d5c17c59878719d5e915b40721b524da0c200cf82ccea70c88"
+    },
+    {
+      "id": "rfb:122645",
+      "verdict": "equivalent",
+      "neutralSha256": "a24f2e36b9251082598486a0e17a70a053cdcaea087bd0773a9a96a24026b161"
+    },
+    {
+      "id": "rfb:142967",
+      "verdict": "equivalent",
+      "neutralSha256": "21bf8340dbc3f2e42682fc2870a9d379b6146f9296e8aa84b56688d11e130b53"
+    },
+    {
+      "id": "rfb:148516",
+      "verdict": "equivalent",
+      "neutralSha256": "fa4d062c56be9cf546b5690023797408f1ef6b3ff138d1b3fcc2e48e89533c98"
+    },
+    {
+      "id": "rfb:148629",
+      "verdict": "equivalent",
+      "neutralSha256": "9923a545cc91719058535b1e77b0bba0add54631b80c1c1d0ce9a6d0654035a9"
+    },
+    {
+      "id": "rfb:148681",
+      "verdict": "equivalent",
+      "neutralSha256": "bc079243719f158deaf7a10f003b6b23b4df17ee59b18f6977f2ddf10cca4960"
+    },
+    {
+      "id": "rfb:148693",
+      "verdict": "equivalent",
+      "neutralSha256": "7d80eec7e6596d594372e4af06bba35c1d202108f19b8ab73a9ce7f0595cb957"
+    },
+    {
+      "id": "rfb:37103",
+      "verdict": "equivalent",
+      "neutralSha256": "1a66235b8189a1164cdf29a1079e9fb564673220766186672093178cb0c507e4"
+    },
+    {
+      "id": "ricms-an1art041",
+      "verdict": "equivalent",
+      "neutralSha256": "c89c64a8bff047859d83a48e9881c17b2fa3376b97f6803afcbb3eb65b2ce7f4"
+    },
+    {
+      "id": "ricms-an2art003",
+      "verdict": "equivalent",
+      "neutralSha256": "13cc527c7161e53c67548f115593e82cb7679e63f3209e0a5be5364aa3ec43c7"
+    },
+    {
+      "id": "ricms-an2art039",
+      "verdict": "equivalent",
+      "neutralSha256": "7b486a798a72705d1342bda5bb5f2aaad89a27fa1becaad01e185d002d53be21"
+    },
+    {
+      "id": "ricms-art007",
+      "verdict": "equivalent",
+      "neutralSha256": "7170eff3687b56641d87c3b25ff9f7936a367551cb5f1988956d1ccf62715b73"
+    },
+    {
+      "id": "ricms-art008",
+      "verdict": "equivalent",
+      "neutralSha256": "a7d291422992a75b9d8243b3189bb47a467a5b2355ed4a211c0e56e70e765b8c"
+    },
+    {
+      "id": "ricms-art009",
+      "verdict": "equivalent",
+      "neutralSha256": "06c271d41f915722a6bf42b848c2a6bd9ee415993dfe148a7b146b07a71ab123"
+    },
+    {
+      "id": "lei-10637-2002-atualizada",
+      "verdict": "equivalent",
+      "neutralSha256": "3d81b588f25ded789ad5a8618dd74adf57ed925c60db6125cb704129be127352"
+    },
+    {
+      "id": "lei-10637-2002-original",
+      "verdict": "equivalent",
+      "neutralSha256": "e0819cb9572d52f2829c275c7fbb3565f09288fef8a046e845437a99a834ba92"
+    },
+    {
+      "id": "lei-10833-2003-atualizada",
+      "verdict": "equivalent",
+      "neutralSha256": "9bdac533b726f36c9dc4aed801b441d7d7f6927f323b4cd583f3048da749d079"
+    },
+    {
+      "id": "lei-10833-2003-original",
+      "verdict": "equivalent",
+      "neutralSha256": "ad801889ddebd311c60167c1a4b3f1e3114a133e103576dec27c52a75be1554d"
+    },
+    {
+      "id": "M10",
+      "verdict": "equivalent",
+      "neutralSha256": "5da21ee8f594f9f91ddc919046985eb698985a281038ad8db17f3c392840a3c9"
+    },
+    {
+      "id": "M12",
+      "verdict": "intended",
+      "neutralSha256": "903e3f6cd72793dafa168b9e9cc994611090432ed4bd5292b19e23d9d1b27f43"
+    },
+    {
+      "id": "M14",
+      "verdict": "equivalent",
+      "neutralSha256": "94b721b52446fa7dfdfae6b3b2635de4f537b6b1b83ab60daefd6e21e3a58ea3"
+    },
+    {
+      "id": "M16",
+      "verdict": "equivalent",
+      "neutralSha256": "05a2851a147363e731139bc8673080080c2aff3bb1bef49d68b73faccd2e8663"
+    },
+    {
+      "id": "M18",
+      "verdict": "equivalent",
+      "neutralSha256": "6f97a76c713f5b639515f43f04975367cf43323f2d86564c7d73305986041875"
+    },
+    {
+      "id": "M19",
+      "verdict": "equivalent",
+      "neutralSha256": "fdd732779e42b76779ec82da00b119fd5324f4d16e330a176860990eb2c619ce"
+    },
+    {
+      "id": "M20",
+      "verdict": "equivalent",
+      "neutralSha256": "3b5aa887573cab4b064b742d5945f36970a4bb376351dcd51d8e3645817b7301"
+    },
+    {
+      "id": "M21",
+      "verdict": "equivalent",
+      "neutralSha256": "faad58948306e63f1e43abb59b50e7239e4236a8d9b3a83ad5922f1baed40ea9"
+    },
+    {
+      "id": "M23",
+      "verdict": "equivalent",
+      "neutralSha256": "b9537c4a0f51badd4414698e04ffbc378eaaf954069399701e57e7b057fa2067"
+    },
+    {
+      "id": "M24",
+      "verdict": "equivalent",
+      "neutralSha256": "8e9b0948da7a6d220a073a4449f281be3576bcd4575b33bdc3a9332debc0dca6"
+    },
+    {
+      "id": "M25",
+      "verdict": "equivalent",
+      "neutralSha256": "94e4636844144b68204eea99474141a211180859b79e4fcd13de8186a2b77096"
+    },
+    {
+      "id": "M26",
+      "verdict": "equivalent",
+      "neutralSha256": "adf8812687baa1a5d2ae37b27b30386a3eb110b2bb8a4f5fed7788e105e47f44"
+    },
+    {
+      "id": "M28",
+      "verdict": "equivalent",
+      "neutralSha256": "21f4bfe7215fa5512b8a07c23e02575e61e0755450312878e4d9a99e04c289a0"
+    },
+    {
+      "id": "M29",
+      "verdict": "equivalent",
+      "neutralSha256": "6b27d6f701d73f80095d33b2fa7ad990c2284ebb7094ab4844314770d895d955"
+    },
+    {
+      "id": "M30",
+      "verdict": "equivalent",
+      "neutralSha256": "d4f03f26788e41ee539bdff6cea9a51117505d74458e6f5d7701eed4e57407b4"
+    },
+    {
+      "id": "M32",
+      "verdict": "equivalent",
+      "neutralSha256": "72473e4c95c01fc83633c038c31e793bf8468820a3c8b12523842908813df79a"
+    },
+    {
+      "id": "M33",
+      "verdict": "equivalent",
+      "neutralSha256": "b0ec33f4e697c68ccb2b8f3ff8fcb209d3240c34a61e000b203885eab90959ab"
+    },
+    {
+      "id": "M34",
+      "verdict": "equivalent",
+      "neutralSha256": "81346a68344f158d3e526d6be649720b5b1c8f356a8ca46d42d81697d2970fcb"
+    },
+    {
+      "id": "M5",
+      "verdict": "equivalent",
+      "neutralSha256": "7a3f83c5285782d13ce66c87f9e0c443f6266375f7d0352b91d6924941c40629"
+    },
+    {
+      "id": "http:M1",
+      "verdict": "equivalent",
+      "neutralSha256": "44662cc408fad3a89a58ae8ad2b1155a00d11ba643244e2afbf7086f025a65ed"
+    },
+    {
+      "id": "http:M2",
+      "verdict": "intended",
+      "neutralSha256": "21b601829247534c4483ba1eda574469ac16f3e02ee1d4b93fd663dea2d852cd"
+    },
+    {
+      "id": "http:M3",
+      "verdict": "equivalent",
+      "neutralSha256": "b1147d42845eb63330da3572541cb96257b11342771b6a3540d34d1b288122d8"
+    },
+    {
+      "id": "http:M4",
+      "verdict": "equivalent",
+      "neutralSha256": "dc39970287da0a786882741a586878063f6cb6127ca577336ea77d88b3aaed54"
+    },
+    {
+      "id": "http:M5",
+      "verdict": "equivalent",
+      "neutralSha256": "ee0c965d50a7ae29a036ce23d753aa375ba8620b81cf917f387b4cba8ed9b834"
+    },
+    {
+      "id": "http:M9-p58",
+      "verdict": "equivalent",
+      "neutralSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    },
+    {
+      "id": "http:M9",
+      "verdict": "equivalent",
+      "neutralSha256": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+    }
+  ],
+  "changedParts": {
+    "M12": [
+      "part-59",
+      "part-64",
+      "part-95",
+      "part-99"
+    ],
+    "http:M2": [
+      "part-392"
+    ]
+  },
+  "additions": [
+    {
+      "id": "r8:confaz-cv100-1997",
+      "cell": "confaz--convenio-icms--medio",
+      "size": "médio",
+      "complete": true,
+      "rawSha256": "d61801f3457ef719feef80a8c4b8e197950cdb8fc4d2b41fb6678c821df08248",
+      "neutralSha256": "e0a84caaf0dbb3ace256afb6d19c2b9fae442271ed1b4ff4efe8da8ca3f6f377"
+    },
+    {
+      "id": "r8:confaz-aj002-2009",
+      "cell": "confaz--ajuste-sinief--medio",
+      "size": "médio",
+      "complete": true,
+      "rawSha256": "9fa82c4ef14760e348fa951c59b5811260c8580b94f2503effa65cd37b600f70",
+      "neutralSha256": "beceedcf122c04f89839bcfc037dbab113966f8335b3b504949f980d363cdbe4"
+    },
+    {
+      "id": "r8:confaz-pt014-2006",
+      "cell": "confaz--protocolo-icms--medio",
+      "size": "médio",
+      "complete": true,
+      "rawSha256": "2806249e1bd3192885e527bea19a7109144bc862f546084f8b98893aefaa6229",
+      "neutralSha256": "2a7d4df3bd14386223f4fc9a1ac662e2686de188841c3d3692db8263c221af85"
+    },
+    {
+      "id": "r8:confaz-pt041-2008",
+      "cell": "confaz--protocolo-icms--grande",
+      "size": "grande",
+      "complete": true,
+      "rawSha256": "64c2bf5feee78146665917fd8def9cda3c196f1fc87f077277cda1446057ee92",
+      "neutralSha256": "101d1ddf851f21d9965695b9105034a4504ec41f179cca6d1b7460190bd846bf"
+    },
+    {
+      "id": "r8:ricms-an1art014",
+      "cell": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio",
+      "size": "médio",
+      "complete": false,
+      "rawSha256": "2f1457ed10fa35fee2dbe38794c78656cd8aa9f1a239c572e5c799fd510fcaea",
+      "neutralSha256": "d0fafec46cf23f334475724c4f79736e8bab36dcebe9f4a9a132b56499336369"
+    }
+  ],
+  "ancestry": {
+    "base": {
+      "readings": 48,
+      "operativeCandidates": 32569,
+      "violations": []
+    },
+    "candidate": {
+      "readings": 53,
+      "operativeCandidates": 32881,
+      "violations": []
+    }
+  },
+  "ledger": {
+    "preserved": 157,
+    "revalidated": 31,
+    "newlyAccepted": 4
+  },
+  "matrix": {
+    "accepted": 30,
+    "covered": 33,
+    "required": 61
+  }
+}

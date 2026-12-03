@@ -35,7 +35,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "8b012b3f1b4ffbe0cdb7c7ab7687ffcfb62ae57f3ff8fda73f949883145e5160",
+      "outputHash": "666bd5022d194b1a430f99a747f1ca58fe2fce80af395421f415666618574801",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -62,7 +62,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "efee878113f5ab3979d2de08cab51543eb0fd7b4bc56b0793b64fb2da11c0a30",
+      "outputHash": "113d112271cbd12b8e06e3063499b0c9e79c7485f23ff84e90dc8a5ed11f3b88",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -89,7 +89,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "6e82e671a2b07797219d07c208f118f59da49ae67a1fa15b77b5589fe638f574",
+      "outputHash": "56e017992bd3caf690929c1f62501a648746895ba4f8fea5a4b34d7b80ddecea",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -117,7 +117,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "708f1e3c6576cef06e487295fd7acac6abf63c6c0e2b2b8c9856cdd840f8d7c9",
+      "outputHash": "ea3bc299053b26770d3ee181a2f4ef92b24d25655eb9af73fab685d3e56fd810",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -144,7 +144,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "c4ed85bcfe73c51299a5471c3b00663ad5522875153fb09f5d4e99f9f1e23ad6",
+      "outputHash": "9e5b40e1db4e0279d30db6cb97eb474f01f4f89375b25b83a93e1f65da7f5396",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -171,7 +171,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "9f8d3a7dad8a05bae6851846e83bc3e707f37cdebe1e4c1d12070f76d882e57d",
+      "outputHash": "78515dff5a04a8c8844895dd8cc452d734e99ead9c28abd5d2071c6e177ea535",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -199,7 +199,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "cb1669fdba5c1c9cbdfbca6b64f20aa3b8c490c64ffa69e7cdc0caa337ba077a",
+      "outputHash": "79bbd797b337432e448ac4f351c4f9136ff672aef6f20b7d19bef1dd021fe9bc",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -227,7 +227,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "68f15e5f452aa427f57e7e001fe97d29d23cb467a182affe149a6f0387f80e9d",
+      "outputHash": "7cc75686dd96f29d0211a186a7c83b5d52944bfc17dccd82bd24100a4c8585cd",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -254,7 +254,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "eea33ad944c6ff5d44e7d6780442b7b3d9af5a3e5d4a1c3f125a3e87c0062704",
+      "outputHash": "7dd1ce0c652e3496913d9630e6363e5718f7273799dfc910f03f690a05637977",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -281,7 +281,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "29f08b6e92151b06d1d6b7d76ed823578f2005876fdee7f1de41ff38cb764343",
+      "outputHash": "9e92345465fc96b11a5ba8e2b27e3c46d444664b2b6672e9539728a1f1c8da09",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -309,7 +309,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "214e632852792cba03c64792d2dd79345b8e0937bcc01c21250adafc4c0a6d67",
+      "outputHash": "918d5a0c3119f9beac2679cf6e9221c5a3ebbec12092cc199f697ea3da42df59",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -336,7 +336,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "a1d52659f7072aef293690f7b35fa3f48eb6d9321f1606336b7c535032eb179a",
+      "outputHash": "7359cee5369a8cf80bcecf63a328d9c22a87b1d876c4d063696b374994aacdc2",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)"
@@ -365,7 +365,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "a741df3653a74430330b924f9b4a8faa83a40016dd7eb41878b38fb008a8f23f",
+      "outputHash": "89f7c16d81a6a56f57d96447d50d22598fc4b3c444e6eaf5ec649255ed1fbd88",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -392,7 +392,7 @@
       },
       "profile": "RFB",
       "diagnostic": null,
-      "outputHash": "71f9f13702527face173620aaeaeec8fd9180b54bfc3daf945933e632452143b",
+      "outputHash": "589537ce2f910c094ed0446cdd2204b673c4647cf314f490f730c2b632140ec8",
       "evidence": [
         "docs/anatomy/official-lot-rfb.json",
         "test/anatomy.official-lot-rfb.unit.test.ts (re-runs the lot; fails on drift)",
@@ -419,7 +419,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "75733966e749c5a5871be94734735166c9bbe1675650d706c079f45c34be69c1",
+      "outputHash": "adc1120464d2ea5d5cfea6257d374c3f5c92e4422be241b306f80d104cef2df5",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -446,7 +446,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "d6dd2f42020216977d26cda081389ff3f51b727c5a1f63461610f804a3b1d496",
+      "outputHash": "4c4a9d967fbe3e77a9f7e8cabe1dccd1468c619463cad1e64ef483f400fa8455",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -474,7 +474,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "ba6bf4ea0617390a3cd1b9f6de10b4a47c538744f2842d41efddb3e3c597e74d",
+      "outputHash": "34c7998f800fd0bf516f6560252a0391692c3549f8b716f00f52b35a393a5424",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -502,7 +502,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "1ecee766dfa59f149bef8c9a905eca15a0dadedd48d4b8907892483e1c1fd406",
+      "outputHash": "190388f11cdd7f5ce0bd1e262ad464b14ef748213559c4fbc2a25a7e5ad5be07",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -529,7 +529,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "51dc74b82b9ccd42fc9daf83cd17f27f3f6ff008381fc6c62c87323145d62992",
+      "outputHash": "130ce561f41345fbcb5259b03c61a3158d4c2df9d98f8e3a1f3e3dd0d8560bdb",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -557,7 +557,7 @@
       },
       "profile": "SEFAZ-SP-PORTAL",
       "diagnostic": null,
-      "outputHash": "964a060f88741a1794e3f2c8e1e49080b0fddf30bc16d4bc072786a52a7d04dc",
+      "outputHash": "40ff483817d02571c3a35e34a91acea319656fb9c3ac4071aca45fa1e626ac1b",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -585,7 +585,7 @@
       },
       "profile": "NORMAS-LEG",
       "diagnostic": null,
-      "outputHash": "3063e46fbf246e29250639d29a7f309cfd64de5ccd9a918afce90b65644f2497",
+      "outputHash": "dd3436a6c144992970e4858c196bdc629737506cd08ae69f6f7523a182b2d8db",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -641,7 +641,7 @@
       },
       "profile": "NORMAS-LEG",
       "diagnostic": null,
-      "outputHash": "043776cfe535ec5de145ff473a97ce7d2bc9425c8cf17e76fb30caab399afde6",
+      "outputHash": "c848fdda71747baa993b95834b61867daea16e00f0fb58a65cd0c394d2933cca",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -697,7 +697,7 @@
       },
       "profile": "PLANALTO",
       "diagnostic": null,
-      "outputHash": "ab705d2bea595db031b5c9f5f50d83e8359dd5d34b3277e7db0d111769050512",
+      "outputHash": "b4f79d8ecbe57c1943b1ff948ec5a8a6abab63cbdf71c161425e4977ebcc96e7",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -731,7 +731,7 @@
       },
       "profile": "PLANALTO",
       "diagnostic": null,
-      "outputHash": "c09232fb434e8d1f2898e5811893f6f24a3fda7f4231e8ad2113a094b65550e9",
+      "outputHash": "e7d4d25c699f3b884ef04f2da458821e3117076187f1c9abc4f623705afe2700",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -767,7 +767,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "0b9074563dc1eb736e091fc109c53c9c0220d76015c273c3a462a9eff722b26d",
+      "outputHash": "e09edf0f501673f319a4e190933f7c7b4317eac21c62fcf9d869c8dc7e093f16",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -796,7 +796,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "a5ddd828615cd92d70c75367c74b7b1f47091fb896c5eac9c8cee12670d33166",
+      "outputHash": "107e066195bb872cb00af50150c9fe2c100b5df5c56ccf66f0b3d1f5e271c532",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -825,7 +825,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "8ca9bcd0fd7f0dfe25b0de62b397de46d048793be250050c55600e04a547af85",
+      "outputHash": "62a0dc9bf151c4ec06689489b88965e31ed8ea40c9c62efa3784eb5c4bf2c173",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -854,7 +854,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "f3a1cfd08f631424219aadb9bba593b597ebbbaec0e265e8ebbb22d08100b14c",
+      "outputHash": "474e9dddf80796a73b4e58ccf89773be3479cd913753cde2c1d54c92a51062be",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -883,7 +883,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "139542c3b7557eeaa5dce74951709b22ad2f97f581335a8adfabce36bb431c8d",
+      "outputHash": "e07a8fc5e69cf817d8207dda56163ed6168fe7ad93e7af87ad8d357249636235",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -912,7 +912,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "83c0cb1c9d2b199f75c6d742960e872c52255848e3777d85f43dddbad1b627bd",
+      "outputHash": "70ccc86553f805477b78f75f8b225d0b6b63c48f678325ebdea7a2fd7aa855fe",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -940,7 +940,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "9412c11a4ccd334abfde212092e814fae6f07a589d04141fc12e056e9db2bfcf",
+      "outputHash": "34e467ebb5ddddb66b81f6f4aee4cc713f4d8f78d0635028cc566d195f4d25a3",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -969,7 +969,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "d03340926aee6f9d218a00815812eded1f41954f46c938c9b2f7f9b7729ccfa8",
+      "outputHash": "27dd5520b434f4a8f898d016a91a5f84212b0300b18f0408879308ab14dfe755",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -998,7 +998,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "2417c1636d2f3066a624c219d55d5b66d762f3f714e0ffc6b895de68f0ed2873",
+      "outputHash": "845b5d908663a192aabc688b908caa1926a2ee4390a5651e06d4afbf15ca189c",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -1028,7 +1028,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "e3ab8ace4bdd8f9ed255cc3469c120f9e796250b49fc546317df08fe15c4cb0d",
+      "outputHash": "2c21b47d7936b921db3c7a8a8ed9d406d451f4a2bf883ab1bab91d7f49a6225d",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1057,7 +1057,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "590e0c1a646a34b5df65a9f226e82b4121a1d98753987ae0b859d8e3e8a0763b",
+      "outputHash": "2428e76b909ef7dee0216b914659773b4e4e190d46118bf75a5817fbbd076d70",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1086,7 +1086,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "afc748f3509d9f24c75e9a9aacaeed62a69e0d179f9a4c358a49dc101adbcf7f",
+      "outputHash": "6fc7f05c8ed48e34b098a0ab230a17728833dc9b779469d6dac1a423dae8b988",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1115,7 +1115,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "94b376181554a11bc8ac358eb67258e1bd0461762b6191e5fa7bcd33cefaf3de",
+      "outputHash": "cbd8e7e3e91d922d1c2b2408eb2128e2b3fb342434e3e4313b67e374eda7e308",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1144,7 +1144,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "e845f300bf514ba3482766fa4f13d953b91b84643119d669b49eda8ee866ae5e",
+      "outputHash": "586b81a082aa04a50cf74dbdff85ffaf009b469c04786931798d9cc56d7fe1f3",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1173,7 +1173,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "a9a75f1dd57759ed7b9e7bd234ca05b5768d52a6c7d9ff5bffb40b3c735dfdaa",
+      "outputHash": "562796d2e822d8231d3d4f823ada3b580e4a25b3c87958b74701d8978383361a",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1202,7 +1202,7 @@
       },
       "profile": "DOU",
       "diagnostic": null,
-      "outputHash": "c87f8ada6171dc7f8e0f4407063e19cd68e44ae0674789e40cb8d5dd5b7ecb96",
+      "outputHash": "473e9ee9db0bba09503c0e8d1f9b9ab9a1bab9152ddc8d6ad9bff25805c9e599",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts",
@@ -1231,7 +1231,7 @@
       },
       "profile": "CONFAZ",
       "diagnostic": null,
-      "outputHash": "be098b8ff878f10463e1886fc67b4b9a94da7076ec8a5d7948777f1a0dbcbda6",
+      "outputHash": "4723b5d99999d6823ee6a9fb0d2247ed2ed7b811897ccb0174fc22986658faf8",
       "evidence": [
         "docs/anatomy/official-samples-baseline.json",
         "test/anatomy.official-coverage.unit.test.ts"
@@ -1262,7 +1262,7 @@
         "accepted": true
       },
       "profile": "PLANALTO",
-      "outputHash": "d16e6f0fce8efc9fadf0f0d3b39fd072c19cdbfac690abd7ae640775c7642efe",
+      "outputHash": "eac0051c81403729a2bc60096f3766f9c8713a23909e50568b7e7dcdd880095e",
       "notes": [],
       "decoding": {
         "encoding": "windows-1252",
@@ -1301,7 +1301,7 @@
         "accepted": false
       },
       "profile": "PLANALTO",
-      "outputHash": "f29244ef484de6b3c8d18373f195e1414647a86272e8255b7abc732be8aa4add",
+      "outputHash": "18c93931d35fe34e089dd224be580be0d4edb3822d4865a3d73400c0b906e0c7",
       "notes": [
         "partial reading — never accepted as complete: status partial; 5662 unidentified chars; limitations unidentified_content"
       ],
@@ -1344,7 +1344,7 @@
         "accepted": false
       },
       "profile": "CONFAZ",
-      "outputHash": "1d8e89e354db9e82731f302177d4bf17d496a821d081415f482575307d619905",
+      "outputHash": "18eb5727d7bd58a1574ecc8bf821d4251910c021ef161edf23d684bcc1f29775",
       "notes": [
         "partial reading — never accepted as complete: status partial; limitations entity_extraction_failed"
       ],
@@ -1375,7 +1375,7 @@
         "accepted": true
       },
       "profile": "CONFAZ",
-      "outputHash": "7532cab5f9e2c5dcd14d45721a73e74ad334ab5cce49c026ed5a99cf39abd6db",
+      "outputHash": "6b770f1061cd4edce37b156b50b95ebb5bad1ae22f8646cdbd1fc29a3b7e1d67",
       "notes": [],
       "readingComplete": true
     },
@@ -1403,7 +1403,7 @@
         "accepted": false
       },
       "profile": "CONFAZ",
-      "outputHash": "073b1afc9441b21056949f4e7c8cdde2c8a73b9ee7220f676562a6ca86d3bef1",
+      "outputHash": "56260e5ad781015028f5e7b514979d4f940461440422bfaafe9119ba4bcf5d1f",
       "notes": [],
       "readingComplete": true
     },
@@ -1454,6 +1454,142 @@
       "notes": [
         "uma página (57) do DOU: cabeçalho e rodapé identificados; o ato começa nesta página e CONTINUA nas seguintes (não é o ato completo); o topo da página traz o fim de outra publicação; a extração mistura colunas na mesma linha, então a leitura da anatomia não é validada"
       ]
+    },
+    {
+      "id": "r8:confaz-cv100-1997",
+      "source": "CONFAZ",
+      "type": "Convênio ICMS",
+      "layout": "HTML da página do CONFAZ (Plone)",
+      "chars": 30590,
+      "actChars": 30364,
+      "size": "médio",
+      "sha256": "d61801f3457ef719feef80a8c4b8e197950cdb8fc4d2b41fb6678c821df08248",
+      "bytes": 123839,
+      "stages": {
+        "captured": true,
+        "identified": true,
+        "read": true,
+        "validated": true,
+        "accepted": true
+      },
+      "profile": "CONFAZ",
+      "diagnostic": null,
+      "outputHash": "402b740ae860e27d6cd1f86dacdceed584721a0fd58a26aaa01e2f404826dc0e",
+      "notes": [],
+      "evidence": [
+        "ops/anatomy/official-identification/manual-inbox/r7/MANIFEST.csv",
+        "docs/anatomy/e9-acceptances.json"
+      ],
+      "readingComplete": true
+    },
+    {
+      "id": "r8:confaz-aj002-2009",
+      "source": "CONFAZ",
+      "type": "Ajuste SINIEF",
+      "layout": "HTML da página do CONFAZ (Plone)",
+      "chars": 41815,
+      "actChars": 41489,
+      "size": "médio",
+      "sha256": "9fa82c4ef14760e348fa951c59b5811260c8580b94f2503effa65cd37b600f70",
+      "bytes": 96561,
+      "stages": {
+        "captured": true,
+        "identified": true,
+        "read": true,
+        "validated": true,
+        "accepted": true
+      },
+      "profile": "CONFAZ",
+      "diagnostic": null,
+      "outputHash": "523e17c0b24277f8e7eb3ad11a733cf15fadfc1125b594076d71cfb616f7b730",
+      "notes": [],
+      "evidence": [
+        "ops/anatomy/official-identification/manual-inbox/r7/MANIFEST.csv",
+        "docs/anatomy/e9-acceptances.json"
+      ],
+      "readingComplete": true
+    },
+    {
+      "id": "r8:confaz-pt014-2006",
+      "source": "CONFAZ",
+      "type": "Protocolo ICMS",
+      "layout": "HTML da página do CONFAZ (Plone)",
+      "chars": 13935,
+      "actChars": 13798,
+      "size": "médio",
+      "sha256": "2806249e1bd3192885e527bea19a7109144bc862f546084f8b98893aefaa6229",
+      "bytes": 76616,
+      "stages": {
+        "captured": true,
+        "identified": true,
+        "read": true,
+        "validated": true,
+        "accepted": true
+      },
+      "profile": "CONFAZ",
+      "diagnostic": null,
+      "outputHash": "f376f49180f4091ad03399a21456c742035b024e7f9f0548fced914c3509b71f",
+      "notes": [],
+      "evidence": [
+        "ops/anatomy/official-identification/manual-inbox/r7/MANIFEST.csv",
+        "docs/anatomy/e9-acceptances.json"
+      ],
+      "readingComplete": true
+    },
+    {
+      "id": "r8:confaz-pt041-2008",
+      "source": "CONFAZ",
+      "type": "Protocolo ICMS",
+      "layout": "HTML da página do CONFAZ (Plone)",
+      "chars": 66450,
+      "actChars": 62470,
+      "size": "grande",
+      "sha256": "64c2bf5feee78146665917fd8def9cda3c196f1fc87f077277cda1446057ee92",
+      "bytes": 200152,
+      "stages": {
+        "captured": true,
+        "identified": true,
+        "read": true,
+        "validated": true,
+        "accepted": true
+      },
+      "profile": "CONFAZ",
+      "diagnostic": null,
+      "outputHash": "11b3600c6ffcf2ef05f046eb99eb150c1cf67f1766e534a0c045e8995be75db9",
+      "notes": [],
+      "evidence": [
+        "ops/anatomy/official-identification/manual-inbox/r7/MANIFEST.csv",
+        "docs/anatomy/e9-acceptances.json"
+      ],
+      "readingComplete": true
+    },
+    {
+      "id": "r8:ricms-an1art014",
+      "source": "SEFAZ-SP-PORTAL",
+      "type": "Decreto consolidado (RICMS/2000), artigo",
+      "layout": "HTML SharePoint, região \"Conteúdo da Página\"",
+      "chars": 23741,
+      "actChars": 23741,
+      "size": "médio",
+      "sha256": "2f1457ed10fa35fee2dbe38794c78656cd8aa9f1a239c572e5c799fd510fcaea",
+      "bytes": 187077,
+      "stages": {
+        "captured": true,
+        "identified": true,
+        "read": true,
+        "validated": true,
+        "accepted": false
+      },
+      "profile": "SEFAZ-SP-PORTAL",
+      "diagnostic": null,
+      "outputHash": "aaa98bc3e060cf00def3cc799dd16109865b52798b283b9f035563653349181a",
+      "notes": [
+        "partial reading — never accepted as complete: status partial; limitations sefaz_sp_portal_local_preparation_only"
+      ],
+      "evidence": [
+        "ops/anatomy/official-identification/manual-inbox/r7/MANIFEST.csv"
+      ],
+      "readingComplete": false
     }
   ],
   "cells": [
@@ -1943,11 +2079,13 @@
         "required": true
       },
       "route": "arquivo manual (M3, M4)",
-      "status": "pending",
-      "validatedSamples": [],
-      "complete": null,
+      "status": "covered",
+      "validatedSamples": [
+        "r8:confaz-cv100-1997"
+      ],
+      "complete": true,
       "partialSamples": [],
-      "accepted": false,
+      "accepted": true,
       "unvalidatedSamples": []
     },
     {
@@ -2003,11 +2141,13 @@
         "required": true
       },
       "route": "arquivo manual (M5 recebido; demais portes a selecionar)",
-      "status": "pending",
-      "validatedSamples": [],
-      "complete": null,
+      "status": "covered",
+      "validatedSamples": [
+        "r8:confaz-aj002-2009"
+      ],
+      "complete": true,
       "partialSamples": [],
-      "accepted": false,
+      "accepted": true,
       "unvalidatedSamples": []
     },
     {
@@ -2063,11 +2203,13 @@
         "required": true
       },
       "route": "arquivo manual (a selecionar)",
-      "status": "pending",
-      "validatedSamples": [],
-      "complete": null,
+      "status": "covered",
+      "validatedSamples": [
+        "r8:confaz-pt014-2006"
+      ],
+      "complete": true,
       "partialSamples": [],
-      "accepted": false,
+      "accepted": true,
       "unvalidatedSamples": []
     },
     {
@@ -2080,11 +2222,13 @@
         "required": true
       },
       "route": "arquivo manual (a selecionar)",
-      "status": "pending",
-      "validatedSamples": [],
-      "complete": null,
+      "status": "covered",
+      "validatedSamples": [
+        "r8:confaz-pt041-2008"
+      ],
+      "complete": true,
       "partialSamples": [],
-      "accepted": false,
+      "accepted": true,
       "unvalidatedSamples": []
     },
     {
@@ -2449,10 +2593,13 @@
         "ricms-an1art041",
         "ricms-an2art003",
         "ricms-an2art039",
-        "ricms-art007"
+        "ricms-art007",
+        "r8:ricms-an1art014"
       ],
       "complete": true,
-      "partialSamples": [],
+      "partialSamples": [
+        "r8:ricms-an1art014"
+      ],
       "accepted": true,
       "unvalidatedSamples": []
     },
@@ -2639,10 +2786,6 @@
     "rfb--resolucao--grande",
     "normas-leg-br--lei--pequeno",
     "normas-leg-br--lei--medio",
-    "confaz--convenio-icms--medio",
-    "confaz--ajuste-sinief--medio",
-    "confaz--protocolo-icms--medio",
-    "confaz--protocolo-icms--grande",
     "dou--decreto--medio",
     "dou--portaria--grande",
     "dou--resolucao--medio",
@@ -2661,7 +2804,7 @@
     "doe-sp--portaria-cat--medio",
     "doe-sp--portaria-cat--grande"
   ],
-  "coveredRequired": 29,
+  "coveredRequired": 33,
   "samplesOutsideGrid": [],
   "e9MatrixComplete": false
 }
