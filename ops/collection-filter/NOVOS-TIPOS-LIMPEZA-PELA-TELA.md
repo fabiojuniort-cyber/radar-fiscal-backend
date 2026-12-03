@@ -54,8 +54,6 @@ Use só se a prévia mostrar exatamente o que você quer apagar:
 
 ## Recomendação
 
-- Roteiro passo a passo, com fila por volume e aprovação do Fábio por tipo: `NOVOS-TIPOS-LIMPEZA-POR-TIPO-ROTEIRO.md`.
-
 - Comece pela **Opção A** nos tipos de maior volume (por exemplo "Extratos de Contratos", "Extratos de Termos Aditivos", "Comunicado", se for o caso) e confira as amostras de cada um.
 - Use a **Opção B** só se a lista "Quantidades por Nome do ato" estiver toda de acordo com o que você quer apagar.
 - Nunca compartilhe senha ou token no chat.
