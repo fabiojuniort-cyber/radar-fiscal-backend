@@ -25,7 +25,7 @@ function createProxyDispatcher(proxyUrl: string): ProxyAgent {
     if (!['http:', 'https:'].includes(url.protocol) || url.pathname !== '/' || url.search || url.hash) {
       throw new Error('Invalid HTTP proxy endpoint');
     }
-    return new ProxyAgent(url);
+    return new ProxyAgent(url.href);
   } catch {
     throw new ConnectorError('Invalid CONFAZ proxy configuration', {
       code: 'CONFAZ_INVALID_PROXY_CONFIG',
@@ -1452,10 +1452,12 @@ export class ConfazConnector implements CollectionConnector {
     let response: Response;
     try {
       if (this.proxyUrl !== undefined) this.dispatcher ??= createProxyDispatcher(this.proxyUrl);
-      const request = {
+      const request: RequestInit = {
         method: 'GET',
         redirect: this.dispatcher ? 'error' as const : 'follow' as const,
-        ...(this.dispatcher ? { dispatcher: this.dispatcher } : {}),
+        // Node's fetch accepts an Undici dispatcher. Node and the runtime package
+        // carry independent declaration versions for the same dispatch interface.
+        ...(this.dispatcher ? { dispatcher: this.dispatcher as unknown as NonNullable<RequestInit['dispatcher']> } : {}),
         signal,
         headers: {
           'User-Agent': 'RadarFiscal/0.1 (+https://github.com/fabiojuniort-cyber/radar-fiscal-backend; CONFAZ connector)',
