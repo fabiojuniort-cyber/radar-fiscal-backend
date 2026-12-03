@@ -1,4 +1,4 @@
-import { ProxyAgent } from 'undici';
+import { Agent, get } from 'node:https';
 
 import type {
   CollectionConnector,
@@ -19,13 +19,14 @@ export const CONFAZ_CONNECTOR_KEY = 'confaz';
 
 type ConfazRoute = 'DIRECT' | 'HTTP_PROXY';
 
-function createProxyDispatcher(proxyUrl: string): ProxyAgent {
+function createProxyAgent(proxyUrl: string): Agent {
   try {
     const url = new URL(proxyUrl);
     if (!['http:', 'https:'].includes(url.protocol) || url.pathname !== '/' || url.search || url.hash) {
       throw new Error('Invalid HTTP proxy endpoint');
     }
-    return new ProxyAgent(url.href);
+    const options = { keepAlive: true, proxyEnv: { HTTPS_PROXY: url.href, NO_PROXY: '' } };
+    return new Agent(options);
   } catch {
     throw new ConnectorError('Invalid CONFAZ proxy configuration', {
       code: 'CONFAZ_INVALID_PROXY_CONFIG',
@@ -34,6 +35,29 @@ function createProxyDispatcher(proxyUrl: string): ProxyAgent {
       metadata: { route: 'HTTP_PROXY' },
     });
   }
+}
+
+function fetchViaProxy(url: string, signal: AbortSignal, headers: Record<string, string>, agent: Agent): Promise<Response> {
+  return new Promise((resolve, reject) => {
+    const request = get(url, { agent, signal, headers }, (incoming) => {
+      const status = Math.max(200, incoming.statusCode ?? 502);
+      const responseHeaders = new Headers();
+      for (const [name, value] of Object.entries(incoming.headers)) {
+        if (value !== undefined) responseHeaders.set(name, Array.isArray(value) ? value.join(', ') : value);
+      }
+      const options = { status, statusText: incoming.statusMessage ?? '', headers: responseHeaders };
+      incoming.once('error', reject);
+      if (status >= 300 || status === 204 || status === 205) {
+        incoming.resume();
+        resolve(new Response(null, options));
+        return;
+      }
+      const chunks: Buffer[] = [];
+      incoming.on('data', (chunk: Buffer) => chunks.push(chunk));
+      incoming.once('end', () => resolve(new Response(Uint8Array.from(Buffer.concat(chunks)), options)));
+    });
+    request.once('error', reject);
+  });
 }
 
 export type ConfazFamilyKey =
@@ -1424,7 +1448,7 @@ export class ConfazConnector implements CollectionConnector {
   private readonly fetchImpl: typeof fetch;
   private readonly route: ConfazRoute;
   private readonly proxyUrl: string | undefined;
-  private dispatcher?: ProxyAgent;
+  private proxyAgent?: Agent;
   private readonly readSourceState: ConfazSourceStateReader | undefined;
   private readonly now: () => Date;
   private readonly refreshKnownPerFamily: number;
@@ -1451,21 +1475,17 @@ export class ConfazConnector implements CollectionConnector {
 
     let response: Response;
     try {
-      if (this.proxyUrl !== undefined) this.dispatcher ??= createProxyDispatcher(this.proxyUrl);
-      const request: RequestInit = {
-        method: 'GET',
-        redirect: this.dispatcher ? 'error' as const : 'follow' as const,
-        // Node's fetch accepts an Undici dispatcher. Node and the runtime package
-        // carry independent declaration versions for the same dispatch interface.
-        ...(this.dispatcher ? { dispatcher: this.dispatcher as unknown as NonNullable<RequestInit['dispatcher']> } : {}),
-        signal,
-        headers: {
-          'User-Agent': 'RadarFiscal/0.1 (+https://github.com/fabiojuniort-cyber/radar-fiscal-backend; CONFAZ connector)',
-          Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
-          'Accept-Language': 'pt-BR,pt;q=0.9',
-        },
+      const headers = {
+        'User-Agent': 'RadarFiscal/0.1 (+https://github.com/fabiojuniort-cyber/radar-fiscal-backend; CONFAZ connector)',
+        Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
+        'Accept-Language': 'pt-BR,pt;q=0.9',
       };
-      response = await this.fetchImpl(url, request);
+      if (this.proxyUrl !== undefined) {
+        this.proxyAgent ??= createProxyAgent(this.proxyUrl);
+        response = await fetchViaProxy(url, signal, { ...headers, 'Accept-Encoding': 'identity' }, this.proxyAgent);
+      } else {
+        response = await this.fetchImpl(url, { method: 'GET', redirect: 'follow', signal, headers });
+      }
     } catch (error) {
       if (signal.aborted) {
         throw error;
