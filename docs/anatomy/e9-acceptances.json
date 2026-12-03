@@ -2606,6 +2606,602 @@
         "Motor e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab. Nova identidade exige equivalência e revalidação append-only.",
         "Merge e produção dependem de revisão independente e autorização da COORD."
       ]
+    },
+    {
+      "sampleId": "rfb:108391",
+      "cellId": "rfb--instrucao-normativa--pequeno",
+      "scope": "offline",
+      "entrySha256": "b8ca1cf5cc739b2786e28defcdbcdc3e28d7a8add5ef0bb4aacdc974bf438bfe",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:108391 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Instrução Normativa, porte pequeno, na amostra rfb:108391. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:115131",
+      "cellId": "rfb--instrucao-normativa--grande",
+      "scope": "offline",
+      "entrySha256": "4716965d232febaf6c21e3ea7d97f24e13979044ea16a07f751a42d1a5d38b59",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:115131 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Instrução Normativa, porte grande, na amostra rfb:115131. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:133898",
+      "cellId": "rfb--instrucao-normativa--pequeno",
+      "scope": "offline",
+      "entrySha256": "2724b1177d4cbe37ea9b4e28f0536ba013daa600ffaad4d9ca21c0143623cd56",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:133898 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Instrução Normativa, porte pequeno, na amostra rfb:133898. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:142967",
+      "cellId": "rfb--portaria--pequeno",
+      "scope": "offline",
+      "entrySha256": "3a2ec400c1105050d337eea79d94f4f89f77f737969989eeacd516f9dae1a107",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:142967 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Portaria, porte pequeno, na amostra rfb:142967. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:148693",
+      "cellId": "rfb--portaria--medio",
+      "scope": "offline",
+      "entrySha256": "0312da08f27d31cc3dbe4907271c9a1855d75b5e246c5d6411cd2b7ac3de3321",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:148693 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Portaria, porte médio, na amostra rfb:148693. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:37103",
+      "cellId": "rfb--ato-declaratorio-interpretativo--pequeno",
+      "scope": "offline",
+      "entrySha256": "0c0c218255f68e2c8968ba5130cc0df8a6e4acc79525536d7d5839d83712d22a",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:37103 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Ato Declaratório Interpretativo, porte pequeno, na amostra rfb:37103. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:148629",
+      "cellId": "rfb--ato-declaratorio-executivo--pequeno",
+      "scope": "offline",
+      "entrySha256": "04fafff3482661336f26ea4610e03a3f4cff8db2409c70fb04017bc2ddd90f0b",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:148629 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Ato Declaratório Executivo, porte pequeno, na amostra rfb:148629. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:122645",
+      "cellId": "rfb--resolucao--pequeno",
+      "scope": "offline",
+      "entrySha256": "2cafd53359a1dd85d6428db7913b5554408100b1f03a2bebe8544ee127e431bb",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:122645 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Resolução, porte pequeno, na amostra rfb:122645. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M14",
+      "cellId": "confaz--convenio-icms--pequeno",
+      "scope": "offline",
+      "entrySha256": "98e72bf338530d71a23265e988d4f5e8b0309126cf6e1afd9f678a8a3cab0e17",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M14 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Convênio ICMS, porte pequeno, na amostra M14.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M16",
+      "cellId": "confaz--convenio-icms--pequeno",
+      "scope": "offline",
+      "entrySha256": "3efb112ea4cf20a8004eeccc709420c0773d43dc6248f90e06a1e9a308b3e0fe",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M16 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Convênio ICMS, porte pequeno, na amostra M16.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M18",
+      "cellId": "confaz--ajuste-sinief--pequeno",
+      "scope": "offline",
+      "entrySha256": "c81596b47d01b39bc4e21af8c5112887f842a5100322e715f469575d100fb02b",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M18 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Ajuste SINIEF, porte pequeno, na amostra M18.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M19",
+      "cellId": "confaz--ajuste-sinief--grande",
+      "scope": "offline",
+      "entrySha256": "de36020f8d4050d077400a31d1deeead5ae9d37b801d850a2668a9855f521e3c",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M19 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Ajuste SINIEF, porte grande, na amostra M19.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M20",
+      "cellId": "confaz--protocolo-icms--pequeno",
+      "scope": "offline",
+      "entrySha256": "be3ca7e76ded4652898cda5dd95d110cc381817c61f9a863fc3b8e575ed6276a",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M20 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Protocolo ICMS, porte pequeno, na amostra M20.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M23",
+      "cellId": "dou--instrucao-normativa--pequeno",
+      "scope": "offline",
+      "entrySha256": "eb84dada763c86a9bd44451fc87132306bd1352f485670a77613b37b9172cd39",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M23 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Instrução Normativa, porte pequeno, na amostra M23.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M24",
+      "cellId": "dou--instrucao-normativa--medio",
+      "scope": "offline",
+      "entrySha256": "e5d4868e8d702b78cf07768510cdf60c6a7f637f15cb116dbb0d020bd207f85d",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M24 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Instrução Normativa, porte médio, na amostra M24.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M28",
+      "cellId": "dou--decreto--grande",
+      "scope": "offline",
+      "entrySha256": "e3580eba50f004f93fd05d153039f12d0d16a9f7dccde58acead39a95ac0ebb3",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M28 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Decreto, porte grande, na amostra M28.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M29",
+      "cellId": "dou--portaria--pequeno",
+      "scope": "offline",
+      "entrySha256": "549ba59d036be24dd6e7ce7ec0810efcb46dc72f45d8ab32cb24f882ac4cfc9f",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M29 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Portaria, porte pequeno, na amostra M29.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M30",
+      "cellId": "dou--portaria--medio",
+      "scope": "offline",
+      "entrySha256": "948103ff6df0dbd8f9c795801f2e944ee425728d1dc263fb33af4d7ba16ea524",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M30 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Portaria, porte médio, na amostra M30.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M32",
+      "cellId": "dou--resolucao--pequeno",
+      "scope": "offline",
+      "entrySha256": "5cef6df98b24ff795b126401969aa7f935e9a7d7e2df10bde82cd5eba8f378e9",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M32 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Resolução, porte pequeno, na amostra M32.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M33",
+      "cellId": "dou--resolucao--pequeno",
+      "scope": "offline",
+      "entrySha256": "164e4dbedcc49c3acb86ded7e48ba4bd78d1d248fa918b7db0b0a7b494d7ef29",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M33 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Resolução, porte pequeno, na amostra M33.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M26",
+      "cellId": "dou--decreto--pequeno",
+      "scope": "offline",
+      "entrySha256": "b8da5a5f7bb54a3ec548ad98e22d9f179469fb8bc8105fe0fea3864d7a9ccc92",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M26 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Decreto, porte pequeno, na amostra M26. Inclui os anexos preservados nesta representação.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "http:M4",
+      "cellId": "confaz--convenio-icms--grande",
+      "scope": "offline",
+      "entrySha256": "7b2660b71b58f7dc0677b1604d40c7f02d5855664aae49a648d53cf6fde4f381",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de http:M4 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Convênio ICMS, porte grande, na amostra http:M4. Inclui os apêndices e instruções preservados nesta representação.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M34",
+      "cellId": "dou--resolucao--grande",
+      "scope": "offline",
+      "entrySha256": "0669ce5751f9a42a20c29ca4089698b5d3ba598f064004df19724cce3c49a60e",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M34 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML da página do ato no in.gov.br. Limite: Resolução, porte grande, na amostra M34. Inclui os anexos preservados nesta representação.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M10",
+      "cellId": "planalto--lei--pequeno",
+      "scope": "offline",
+      "entrySha256": "c5b640f1db7af3c58c04fb612c0452f37560381e8307efc5e692933a2d8bd4a9",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M10 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML compilado do Planalto (ccivil_03). Limite: Lei, porte pequeno, na amostra M10. Decodificação aprovada para esta amostra.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "M12",
+      "cellId": "planalto--lei--medio",
+      "scope": "offline",
+      "entrySha256": "fd590932db6fe0c6ab9403eb9ee7febd5be2d0827494dd332923f2572bd4cf92",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de M12 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML compilado do Planalto (ccivil_03). Limite: Lei, porte médio, na amostra M12. Decodificação aprovada para esta amostra.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "http:M1",
+      "cellId": "planalto--lei--grande",
+      "scope": "offline",
+      "entrySha256": "e3c122c1805e2695d071633f7a5333a7ed763620d2163d155914219f651b68f5",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de http:M1 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML compilado do Planalto (ccivil_03). Limite: Lei, porte grande, na amostra http:M1. Decodificação aprovada para esta amostra.",
+        "A célula grande é sustentada por http:M1. http:M2 segue parcial por itens numerados, tabela TIPI aninhada e resíduos editoriais.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "rfb:141910",
+      "cellId": "rfb--instrucao-normativa--medio",
+      "scope": "offline",
+      "entrySha256": "823236b6824130dbbbe387d3186b0d1b5e4eeedafd00d3a20d1d0e18e96f1480",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de rfb:141910 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: JSON multivigente (API normasinternet2). Limite: Instrução Normativa, porte médio, na amostra rfb:141910. Preparação RFB provisória.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "ricms-art008",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno",
+      "scope": "offline",
+      "entrySha256": "6410b8176cfd40fad046f6a22e31c7bf4ed13189390b8e0a26227cbb5c016e98",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de ricms-art008 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML SharePoint, região \"Conteúdo da Página\". Limite: Decreto consolidado (RICMS/2000), artigo, porte pequeno, na amostra ricms-art008. A região é corroborada pela captura manual.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "ricms-art009",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno",
+      "scope": "offline",
+      "entrySha256": "00ab07b54045c6e083f001d6d0ffc873b94c50ed9aaf958dfcd92a80037e3e5d",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de ricms-art009 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML SharePoint, região \"Conteúdo da Página\". Limite: Decreto consolidado (RICMS/2000), artigo, porte pequeno, na amostra ricms-art009. A região é corroborada pela captura manual.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "ricms-an2art039",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio",
+      "scope": "offline",
+      "entrySha256": "a07fa6e566bb5fe08cd790efa58a5a3922c85da00b1308e94ab7e84a645ee59f",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de ricms-an2art039 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML SharePoint, região \"Conteúdo da Página\". Limite: Decreto consolidado (RICMS/2000), artigo, porte médio, na amostra ricms-an2art039. A região é corroborada pela captura manual.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "ricms-an2art003",
+      "cellId": "sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio",
+      "scope": "offline",
+      "entrySha256": "cbf2ffb7a457499572e01e3c6fdeef0717bdd9580121617bf71889513a0e3e83",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; mandato COORD R8; revalidação de ricms-an2art003 @ e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab",
+      "limits": [
+        "Escopo offline: leitura local da representação oficial preservada.",
+        "Layout: HTML SharePoint, região \"Conteúdo da Página\". Limite: Decreto consolidado (RICMS/2000), artigo, porte médio, na amostra ricms-an2art003. A região é corroborada pela captura manual.",
+        "Aceite técnico de leitura. legalStatus permanece unknown. A autorização para operação tributária depende de decisão própria.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ]
+    },
+    {
+      "sampleId": "r8:confaz-cv100-1997",
+      "cellId": "confaz--convenio-icms--medio",
+      "scope": "offline",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; captura manual defe90d; mandato COORD R8",
+      "limits": [
+        "Escopo offline: bytes da captura manual verificados pelo manifesto.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Convênio ICMS, porte médio, amostra r8:confaz-cv100-1997.",
+        "Aceite técnico de leitura. legalStatus permanece unknown.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ],
+      "entrySha256": "ee55c10ba24f95503dfdbbd17aae79fda560080dbde2964354c7655295fd31ec",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402"
+    },
+    {
+      "sampleId": "r8:confaz-aj002-2009",
+      "cellId": "confaz--ajuste-sinief--medio",
+      "scope": "offline",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; captura manual defe90d; mandato COORD R8",
+      "limits": [
+        "Escopo offline: bytes da captura manual verificados pelo manifesto.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Ajuste SINIEF, porte médio, amostra r8:confaz-aj002-2009.",
+        "Aceite técnico de leitura. legalStatus permanece unknown.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ],
+      "entrySha256": "da6a0f9fcbb975f81658b28dbe3969bd10d90fec4e3f87f6f4c1854a658bb485",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402"
+    },
+    {
+      "sampleId": "r8:confaz-pt014-2006",
+      "cellId": "confaz--protocolo-icms--medio",
+      "scope": "offline",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; captura manual defe90d; mandato COORD R8",
+      "limits": [
+        "Escopo offline: bytes da captura manual verificados pelo manifesto.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Protocolo ICMS, porte médio, amostra r8:confaz-pt014-2006.",
+        "Aceite técnico de leitura. legalStatus permanece unknown.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ],
+      "entrySha256": "f1ca8170e2aee6b21f13512b7de9239c1361a0a7d9b5016eb5ad44bbdef9fe32",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402"
+    },
+    {
+      "sampleId": "r8:confaz-pt041-2008",
+      "cellId": "confaz--protocolo-icms--grande",
+      "scope": "offline",
+      "decidedBy": "COORD (mandato EXEC F1 R8, condicionado à REV independente)",
+      "decidedOn": "2026-12-03",
+      "ref": "tribusca-control#116; captura manual defe90d; mandato COORD R8",
+      "limits": [
+        "Escopo offline: bytes da captura manual verificados pelo manifesto.",
+        "Layout: HTML da página do CONFAZ (Plone). Limite: Protocolo ICMS, porte grande, amostra r8:confaz-pt041-2008.",
+        "Aceite técnico de leitura. legalStatus permanece unknown.",
+        "Motor 1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402. Nova identidade exige equivalência e revalidação append-only.",
+        "Merge e produção dependem de revisão independente e autorização da COORD."
+      ],
+      "entrySha256": "f38fd8ce98d2f3a8046e5a9c18c36763a9c258fb250ab4d71fc6be68623ce0c5",
+      "engineBuildHash": "1e7352249f7a0af76353ede4718ebe9af7e592ea45e3fd52f3c239151b4bd402"
     }
   ]
 }

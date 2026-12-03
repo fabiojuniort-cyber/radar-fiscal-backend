@@ -334,7 +334,7 @@ test('E9 acceptance B4: the committed file is the append-only union with #305/#3
   const file = JSON.parse(readFileSync(new URL('../docs/anatomy/e9-acceptances.json', import.meta.url), 'utf8')) as { acceptances: { sampleId: string; engineBuildHash: string; cellId: string; entrySha256: string; revalidates?: string }[] };
   // composition gate (tribusca-control#116, after c.6965245285): append-only — the 2026-11-11 Portaria record at 0e009431 is
   // PRESERVED and a revalidation record pins the composed engine; only the record on the current engine makes it accepted
-  assert.equal(file.acceptances.length, 157, '126 prior records and 31 revalidations appended for R7');
+  assert.equal(file.acceptances.length, 192, '157 historical records plus 31 revalidations and 4 R8 acceptances');
   assert.deepEqual(file.acceptances.slice(18, 26).map((r) => r.sampleId).sort(), r2AcceptedSampleIds);
   assert.ok(file.acceptances.slice(18, 26).every((r) => r.engineBuildHash === r2Engine));
   assert.deepEqual(file.acceptances.slice(0, 12).map((r) => r.sampleId.replace(/-2002|-2003/u, '')).filter((x, i, a) => a.indexOf(x) === i), ['lei-10637-atualizada', 'lei-10833-atualizada']);
@@ -410,7 +410,7 @@ test('R2 (9) + B-3: only complete samples are eligible (Portaria 635 + E9-A1); p
   assert.deepEqual([cell('rfb--portaria--medio').status, cell('rfb--portaria--medio').complete], ['covered', true]);
   assert.deepEqual([cell('rfb--ato-declaratorio-executivo--pequeno').status, cell('rfb--ato-declaratorio-executivo--pequeno').complete, cell('rfb--ato-declaratorio-executivo--pequeno').partialSamples],
     ['covered', true, []], 'reading complete; acceptance still needs a current record');
-  assert.equal(mx.coveredRequired, 29, 'measured coverage includes Planalto and updated NORMAS-LEG layouts');
+  assert.equal(mx.coveredRequired, 33, 'four new CONFAZ cells add to the R7 coverage');
 });
 
 test('R2 B-4: decidedOn must be a REAL date', async () => {

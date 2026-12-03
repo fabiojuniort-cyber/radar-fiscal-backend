@@ -848,7 +848,7 @@ function readSnapshot(input: AnatomyReaderInput, seen: ReaderSignals): AnatomyRe
           if (/<(?:strike|s|del)\b/iu.test(raw.slice(node.start, node.end)) && hasSubstantivePlanaltoStrike(node)) {
             descriptor = { ...descriptor, context: 'prohibited', reason: 'planalto_historical_markup' };
           } else if ((descriptor.type === 'paragraph' || descriptor.type === 'inciso')
-            && /^(?:§\s*\d+(?:\s*[º°o])?(?:-[A-Z])?\s*\.?|[IVXLCDM]+\s*[-–—])\s*\(\s*Revogad[oa](?:\s+pel[ao]\s+[^()]+)?\s*\)\s*[.;]?(?:\s*(?:\(Vigência\)|\(Redação dada pel[ao]\s+[^()]+\)|Produção de efeitos))?\s*\.?$/iu.test(text)) {
+            && /^(?:§\s*\d+(?:\s*[º°o])?(?:-[A-Z])?\s*\.?|[IVXLCDM]+\s*[-–—])\s*\(\s*Revogad[oa](?:\s+pel[ao]\s+[^()]+)?\s*\)\s*[.;]?(?:\s*(?:\(Vigência\)|\(Redação dada pel[ao]\s+[^()]+\)|Produção de efeitos))?\s*\.?$/iu.test(text.replace(/\s+/gu, ' '))) {
             descriptor = { ...descriptor, context: 'prohibited', reason: 'planalto_repealed_placeholder' };
           }
         }

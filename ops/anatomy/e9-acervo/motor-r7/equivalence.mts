@@ -5,6 +5,7 @@ import { pathToFileURL } from 'node:url';
 import type { AnatomyResult } from '../../../../src/modules/anatomy/contract.js';
 
 const [basePath, candidatePath, outputPath] = process.argv.slice(2);
+const r8 = process.argv[5] === '--r8';
 if (!basePath || !candidatePath || !outputPath) throw new Error('usage: equivalence.mts BASE CANDIDATE OUTPUT_DIR');
 const here = new URL('./inputs.json', import.meta.url);
 const evidence = JSON.parse(readFileSync(here, 'utf8')) as {
@@ -141,7 +142,8 @@ async function probe(dir: string) {
         lotEvidence: entry ? Object.fromEntries(Object.entries(entry).filter(([key]) => key !== 'outputHash')) : null,
       }];
     }));
-    if (out.size !== evidence.samples.length || evidence.samples.some((e) => !out.has(e.id))) throw new Error('Unexpected projection inventory');
+    const extra = r8 && dir === resolve(candidatePath) ? 5 : 0;
+    if (out.size !== evidence.samples.length + extra || evidence.samples.some((e) => !out.has(e.id))) throw new Error('Unexpected projection inventory');
     return { engine: lot.engineBuildHash, out, projection, ms: Math.round(performance.now() - start) };
   } finally {
     for (const file of touched) unlinkSync(file);
@@ -150,6 +152,11 @@ async function probe(dir: string) {
 
 const base = await probe(resolve(basePath));
 const candidate = await probe(resolve(candidatePath));
+if (r8) {
+  const { verifyR8 } = await import('../motor-r8/verify.mjs');
+  verifyR8(base, candidate, basePath, candidatePath, outputPath, digest);
+  process.exit(0);
+}
 if (base.engine !== evidence.engine || base.engine === candidate.engine) throw new Error('Incorrect engine identities');
 const allowedFields = new Set(['parts', 'eligibility']);
 const samples = evidence.samples.map(e => {
