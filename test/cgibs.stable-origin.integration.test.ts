@@ -29,12 +29,22 @@ test('a persisted CGIBS origin keeps its identity when the title is rewritten an
   const sourceId = randomUUID();
   let sequence = 0;
   let rewritten = false;
+  let resolutionPublicationDate = '15/09/2026';
+  let reuseResolutionUrl = false;
+  let includeForeignDate = false;
   let persistedReads = 0;
 
   const fetchImpl = (async (input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(input.toString(), CGIBS);
     if (url.pathname === '/resolucoes') {
-      return new Response(resolutionsHtml, { status: 200, headers: { 'content-type': 'text/html' } });
+      let html = resolutionsHtml.replace('15/09/2026', resolutionPublicationDate);
+      if (reuseResolutionUrl) html = html.replace(/CGIBS nº 18/g, 'CGIBS nº 19');
+      if (includeForeignDate) {
+        html = html.replace('</main>', `<h2>Resolução CGIBS nº 98, de 12 de novembro de 2026</h2>
+          <a href="/upload/arquivos/202611/resolucao-cgibs-98-2026.pdf">Resolução CGIBS nº 98/2026</a>
+          <p>Publicada e disponibilizada no site do CGIBS em 25/02/2026.</p></main>`);
+      }
+      return new Response(html, { status: 200, headers: { 'content-type': 'text/html' } });
     }
     if (url.pathname === '/declaracao-de-regimes-especificos-dere') {
       const html = rewritten ? dereHtml.replace(ORIGINAL_TITLE, REWRITTEN_TITLE) : dereHtml;
@@ -148,6 +158,48 @@ test('a persisted CGIBS origin keeps its identity when the title is rewritten an
       .where('source_id', '=', sourceId)
       .executeTakeFirstOrThrow();
     assert.equal(Number(totalPublications.n), publicationsAfterFirst);
+
+    const resolution = () => db.selectFrom('publication_origins as o')
+      .innerJoin('publications as p', 'p.id', 'o.publication_id')
+      .select(['p.id', 'p.identity_hash', 'p.identity_basis', 'p.published_on'])
+      .where('o.source_id', '=', sourceId)
+      .where('o.official_url', 'like', '%/resolucao-cgibs-18-2026.pdf')
+      .executeTakeFirstOrThrow();
+    const originalResolution = await resolution();
+    assert.equal((originalResolution.identity_basis as { publishedOn: string }).publishedOn, '2026-09-15');
+
+    resolutionPublicationDate = '16/09/2026';
+    const corrected = await run(registryFor(true));
+    assert.equal(corrected.result.status, 'SUCCESS');
+    assert.equal(corrected.result.metrics.newPublications, 0);
+    assert.equal(corrected.result.metrics.newVersions, 1);
+    assert.deepEqual(await resolution(), originalResolution);
+    const observed = await db.selectFrom('publication_versions')
+      .select('source_metadata').where('publication_id', '=', originalResolution.id)
+      .where('is_current', '=', true).executeTakeFirstOrThrow();
+    assert.equal((observed.source_metadata as { cgibsObservedPublishedOn?: string }).cgibsObservedPublishedOn, '2026-09-16');
+
+    const replay = await run(registryFor(true));
+    assert.equal(replay.result.status, 'SUCCESS');
+    assert.equal(replay.result.metrics.newVersions, 0);
+
+    reuseResolutionUrl = true;
+    const conflict = await run(registryFor(true));
+    assert.equal(conflict.result.status, 'PARTIAL_SUCCESS');
+    assert.equal(conflict.result.metrics.itemErrors, 1);
+    assert.equal(conflict.result.metrics.newPublications, 0);
+    assert.deepEqual(await resolution(), originalResolution);
+
+    reuseResolutionUrl = false;
+    includeForeignDate = true;
+    const foreign = await run(registryFor(true));
+    assert.equal(foreign.result.status, 'SUCCESS');
+    const parsed = await db.selectFrom('publication_origins as o')
+      .innerJoin('publications as p', 'p.id', 'o.publication_id')
+      .select('p.published_on').where('o.source_id', '=', sourceId)
+      .where('o.official_url', 'like', '%/resolucao-cgibs-98-2026.pdf')
+      .executeTakeFirstOrThrow();
+    assert.equal(parsed.published_on, null);
   } finally {
     const publicationIds = [...new Set(
       (await db.selectFrom('publication_origins').select('publication_id').where('source_id', '=', sourceId).execute())
