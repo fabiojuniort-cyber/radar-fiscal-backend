@@ -272,7 +272,14 @@ test('page titles are bounded, markup-free and redact e-mail addresses', () => {
 test('WAF rejection is distinguished from invalid credentials', async () => {
   const { client } = stub([loginResponse(), new Response('<html>The requested URL was rejected.</html>')]);
   await client.login(signal());
-  await assert.rejects(client.readDailyIndex('2026-09-18', signal()), code('INLABS_ACCESS_DENIED'));
+  await assert.rejects(client.readDailyIndex('2026-09-18', signal()), (error: unknown) => {
+    assert.ok(error instanceof ConnectorError);
+    assert.equal(error.code, 'INLABS_ACCESS_DENIED');
+    assert.deepEqual(error.metadata, {
+      stage: 'DAILY_INDEX', date: '2026-09-18', httpStatus: 200, responseClassification: 'DENIAL_MARKER',
+    });
+    return true;
+  });
 });
 
 test('rate limits and 5xx preserve Retry-After and otherwise use conservative defaults', async () => {
@@ -341,4 +348,25 @@ test('cancellation is inherited from the existing executor without an internal r
   assert.equal(result.ok, false);
   if (!result.ok) assert.equal(result.status, 'TIMEOUT');
   assert.equal(observedSignal?.aborted, true);
+});
+
+test('download access denials expose only fixed diagnostic fields', async () => {
+  for (const status of [200, 403]) {
+    const { client } = stub([loginResponse(), new Response('Access denied private-fixture-body', {
+      status, headers: { 'set-cookie': 'private-fixture-cookie' },
+    })]);
+    await client.login(signal());
+    await assert.rejects(client.downloadXml('2026-09-18', 'DO3E', signal()), (error: unknown) => {
+      assert.ok(error instanceof ConnectorError);
+      assert.equal(error.code, 'INLABS_ACCESS_DENIED');
+      assert.equal(error.httpStatus, status);
+      assert.equal(error.retryable, false);
+      assert.deepEqual(error.metadata, {
+        stage: 'DOWNLOAD', date: '2026-09-18', section: 'DO3E', filename: '2026-09-18-DO3E.zip',
+        httpStatus: status, responseClassification: status === 403 ? 'HTTP_FORBIDDEN' : 'DENIAL_MARKER',
+      });
+      assert.doesNotMatch(JSON.stringify(error), /private-fixture|private-test-value|test-session/);
+      return true;
+    });
+  }
 });

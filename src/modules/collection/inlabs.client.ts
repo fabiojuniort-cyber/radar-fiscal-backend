@@ -10,6 +10,23 @@ const MAX_AUTHENTICATED_REDIRECTS = 3;
 export type InlabsXmlSection = 'DO1' | 'DO2' | 'DO3' | 'DO1E' | 'DO2E' | 'DO3E';
 export type InlabsPdfSection = 'do1' | 'do2' | 'do3';
 
+type InlabsRequestContext =
+  | { stage: 'LOGIN' }
+  | { stage: 'DAILY_INDEX'; date: string }
+  | { stage: 'DOWNLOAD'; date: string; section: InlabsXmlSection | InlabsPdfSection; filename: string };
+
+function accessDenied(
+  response: Response,
+  context: InlabsRequestContext,
+  responseClassification: 'HTTP_FORBIDDEN' | 'DENIAL_MARKER',
+): ConnectorError {
+  return fail('INLABS_ACCESS_DENIED', 'SOURCE_UNAVAILABLE', false, response.status, undefined, {
+    ...context,
+    httpStatus: response.status,
+    responseClassification,
+  });
+}
+
 export interface InlabsCredentials { email: string; password: string }
 export interface InlabsClientOptions {
   credentials: () => InlabsCredentials | undefined;
@@ -179,7 +196,7 @@ export class InlabsClient {
     try { await response.body?.cancel(); } catch { /* Never leak response errors. */ }
   }
 
-  async #checkStatus(response: Response): Promise<void> {
+  async #checkStatus(response: Response, context: InlabsRequestContext): Promise<void> {
     if (response.status >= 200 && response.status < 300) return;
     await this.#discard(response);
     if (response.status === 401) {
@@ -189,7 +206,7 @@ export class InlabsClient {
     if (response.status === 403) {
       this.close();
       // A WAF block is not proof that the password is wrong.
-      throw fail('INLABS_ACCESS_DENIED', 'SOURCE_UNAVAILABLE', false, 403);
+      throw accessDenied(response, context, 'HTTP_FORBIDDEN');
     }
     if (response.status === 429) {
       throw fail('INLABS_RATE_LIMITED', 'RATE_LIMITED', true, 429,
@@ -263,9 +280,12 @@ export class InlabsClient {
       }
       await this.#discard(response);
     } else {
-      await this.#checkStatus(response);
+      await this.#checkStatus(response, { stage: 'LOGIN' });
       const html = new TextDecoder().decode(await this.#read(response, 2 * 1024 * 1024, signal));
       checkMaintenance(html, response);
+      if (/requested URL was rejected|access denied|request rejected/i.test(html)) {
+        throw accessDenied(response, { stage: 'LOGIN' }, 'DENIAL_MARKER');
+      }
     }
     if (!cookie || !/^[A-Za-z0-9._~%+-]+$/.test(cookie)) {
       throw fail('INLABS_AUTH_FAILED', 'FETCH_ERROR');
@@ -343,7 +363,8 @@ export class InlabsClient {
   async readDailyIndex(date: string, signal: AbortSignal): Promise<string> {
     validateDate(date);
     const response = await this.#authenticatedGet(`${ORIGIN}/index.php?p=${date}`, signal);
-    await this.#checkStatus(response);
+    const context = { stage: 'DAILY_INDEX', date } as const;
+    await this.#checkStatus(response, context);
     const html = new TextDecoder().decode(await this.#read(response, 2 * 1024 * 1024, signal));
     checkMaintenance(html, response);
     if (/logar\.php|name\s*=\s*["']password["']/i.test(html)) {
@@ -351,7 +372,7 @@ export class InlabsClient {
       throw fail('INLABS_AUTH_FAILED', 'FETCH_ERROR');
     }
     if (/requested URL was rejected|access denied|request rejected/i.test(html)) {
-      throw fail('INLABS_ACCESS_DENIED', 'SOURCE_UNAVAILABLE');
+      throw accessDenied(response, context, 'DENIAL_MARKER');
     }
     // Exact listing/schema discovery is intentionally deferred to authenticated evidence.
     if (!/<(?:html|a|table|div)\b/i.test(html)) {
@@ -371,7 +392,7 @@ export class InlabsClient {
   async downloadXml(date: string, section: InlabsXmlSection, signal: AbortSignal): Promise<InlabsDownload> {
     validateDate(date);
     if (!/^DO[123]E?$/.test(section)) throw fail('INLABS_INVALID_SECTION', 'PROCESSING_ERROR');
-    return this.#download(date, `${date}-${section}.zip`, 'ZIP', signal);
+    return this.#download(date, `${date}-${section}.zip`, 'ZIP', section, signal);
   }
 
   async downloadPdf(date: string, section: InlabsPdfSection, signal: AbortSignal,
@@ -381,10 +402,10 @@ export class InlabsClient {
       throw fail('INLABS_INVALID_SECTION', 'PROCESSING_ERROR');
     }
     const filename = `${date.replaceAll('-', '_')}_ASSINADO_${section}${extra ? `_extra_${extra}` : ''}.pdf`;
-    return this.#download(date, filename, 'PDF', signal);
+    return this.#download(date, filename, 'PDF', section, signal);
   }
 
-  async #download(date: string, filename: string, kind: 'ZIP' | 'PDF', signal: AbortSignal): Promise<InlabsDownload> {
+  async #download(date: string, filename: string, kind: 'ZIP' | 'PDF', section: InlabsXmlSection | InlabsPdfSection, signal: AbortSignal): Promise<InlabsDownload> {
     const officialUrl = `${ORIGIN}/index.php?${new URLSearchParams({ p: date, dl: filename })}`;
     const response = await this.#authenticatedGet(officialUrl, signal);
     if (response.status === 404) {
@@ -394,7 +415,8 @@ export class InlabsClient {
       this.#indexes.set(date, await this.readDailyIndex(date, signal));
       return { status: 'NOT_AVAILABLE', officialUrl, filename, evidence: 'HTTP_404' };
     }
-    await this.#checkStatus(response);
+    const context = { stage: 'DOWNLOAD', date, section, filename } as const;
+    await this.#checkStatus(response, context);
     const bytes = await this.#read(response, this.#maxBytes, signal);
     const valid = kind === 'PDF' ? new TextDecoder().decode(bytes.subarray(0, 5)) === '%PDF-'
       : bytes[0] === 0x50 && bytes[1] === 0x4b &&
@@ -406,8 +428,8 @@ export class InlabsClient {
       this.close();
       throw fail('INLABS_AUTH_FAILED', 'FETCH_ERROR');
     }
-    if (/requested URL was rejected|access denied|request rejected/i.test(prefix)) {
-      throw fail('INLABS_ACCESS_DENIED', 'SOURCE_UNAVAILABLE');
+    if (!valid && /requested URL was rejected|access denied|request rejected/i.test(prefix)) {
+      throw accessDenied(response, context, 'DENIAL_MARKER');
     }
     if (!valid && response.status === 200 && describeInvalidBody(bytes, response, filename).bodyKind === 'HTML') {
       // INLABS answers 200 with an HTML page (not 404) for files of dates
