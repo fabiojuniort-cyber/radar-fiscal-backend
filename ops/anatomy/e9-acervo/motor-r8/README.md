@@ -35,6 +35,8 @@ das células DOU. O ledger conserva os 157 registros anteriores e acrescenta
   A quebra entre “Redação dada” e “pela Lei” deixa de impedir o reconhecimento.
   A regra independe de `Artart` e protege também `part-59`, `part-64`,
   `part-95` e `part-99`. O conteúdo canônico e os offsets são preservados.
+  A mesma regra também protege o marcador autônomo do § 4º em `http:M2`
+  (`part-392`), com quebra de linha equivalente na nota editorial.
 
 ## Prova offline
 

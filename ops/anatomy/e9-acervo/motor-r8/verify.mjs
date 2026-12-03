@@ -5,19 +5,21 @@ import assert from 'node:assert/strict';
 export function verifyR8(base, candidate, basePath, candidatePath, outputPath, digest) {
   assert.equal(base.engine, 'e7fe0f553d6f3b8fcecc3cb902239418fa42403e45e6644bc394a98070140bab');
   assert.notEqual(candidate.engine, base.engine);
-  const expected = ['part-59', 'part-64', 'part-95', 'part-99'];
+  const expected = { M12: ['part-59', 'part-64', 'part-95', 'part-99'], 'http:M2': ['part-392'] };
   const equivalence = [];
   for (const [id, before] of base.out) {
     const after = candidate.out.get(id);
     assert.ok(after, id);
     assert.equal(after.sha256, before.sha256, id);
     assert.equal(digest(after.lotEvidence), digest(before.lotEvidence), id);
-    if (id === 'M12') {
+    const allowedParts = expected[id];
+    if (allowedParts) {
       const changed = Object.keys(before.fields).filter(key => before.fields[key] !== after.fields[key]);
-      assert.ok(changed.includes('parts') && changed.every(key => key === 'parts' || key === 'eligibility'), 'M12 output changed outside parts/eligibility');
+      assert.ok(changed.includes('parts') && changed.every(key => ['parts', 'eligibility', 'outputHash'].includes(key)),
+        'Unexpected fields for ' + id + ': ' + changed.join(', '));
       assert.equal(after.parts.length, before.parts.length);
-      assert.deepEqual(after.parts.filter((part, index) => digest(part) !== digest(before.parts[index])).map(part => part.id), expected);
-      for (const id of expected) {
+      assert.deepEqual(after.parts.filter((part, index) => digest(part) !== digest(before.parts[index])).map(part => part.id), allowedParts);
+      for (const id of allowedParts) {
         const original = before.parts.find(part => part.id === id);
         const current = after.parts.find(part => part.id === id);
         assert.equal(original.context, 'operative_candidate');
@@ -28,7 +30,7 @@ export function verifyR8(base, candidate, basePath, candidatePath, outputPath, d
     } else {
       assert.equal(digest(after.fields), digest(before.fields), id);
     }
-    equivalence.push({ id, verdict: id === 'M12' ? 'intended' : 'equivalent', neutralSha256: digest(after.fields) });
+    equivalence.push({ id, verdict: allowedParts ? 'intended' : 'equivalent', neutralSha256: digest(after.fields) });
   }
 
   const ledger = root => readFileSync(join(root, 'docs/anatomy/e9-acceptances.json'), 'utf8');
@@ -68,7 +70,7 @@ export function verifyR8(base, candidate, basePath, candidatePath, outputPath, d
   };
   const additions = [...candidate.out].filter(([id]) => !base.out.has(id)).map(([id, sample]) =>
     ({ id, cell: sample.cell, size: sample.size, complete: sample.readingComplete, rawSha256: sample.sha256, neutralSha256: digest(sample.fields) }));
-  const report = { baseEngine: base.engine, candidateEngine: candidate.engine, equivalence, changedM12Parts: expected,
+  const report = { baseEngine: base.engine, candidateEngine: candidate.engine, equivalence, changedParts: expected,
     additions, ancestry: { base: ancestry(base), candidate: ancestry(candidate) },
     ledger: { preserved: oldRows.length, revalidated: prior.length, newlyAccepted: appended.length - prior.length },
     matrix: { accepted: newCells.length, covered: candidate.projection.coveredRequired, required: candidate.projection.grid.required } };

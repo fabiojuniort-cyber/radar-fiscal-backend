@@ -16,8 +16,11 @@ import { portalActChars } from '../ops/anatomy/official-act-size.js';
 const r2AcceptedSampleIds = ['rfb:108391', 'rfb:115131', 'rfb:122645', 'rfb:133898', 'rfb:142967', 'rfb:148629', 'rfb:148693', 'rfb:37103'];
 const r2Engine = '817617b56ffbe347e42131a11fc855a26c304ebb01a669d10fd42339a8514ffe';
 const completePortalSamples = new Set(['M14', 'M16', 'M18', 'M19', 'M20', 'M23', 'M24', 'M26', 'M28', 'M29', 'M30', 'M32', 'M33', 'M34', 'http:M4']);
-const acceptedSampleIds = [...r2AcceptedSampleIds, ...completePortalSamples, ...["ricms-art008","ricms-art009","ricms-an2art039","ricms-an2art003"], 'rfb:141910', 'M10', 'M12', 'http:M1'].sort();
+const r8AcceptedSamples = ['r8:confaz-cv100-1997', 'r8:confaz-aj002-2009', 'r8:confaz-pt014-2006', 'r8:confaz-pt041-2008'];
+const r8AcceptedCells = ['confaz--convenio-icms--medio', 'confaz--ajuste-sinief--medio', 'confaz--protocolo-icms--medio', 'confaz--protocolo-icms--grande'];
+const acceptedSampleIds = [...r2AcceptedSampleIds, ...completePortalSamples, ...["ricms-art008","ricms-art009","ricms-an2art039","ricms-an2art003"], 'rfb:141910', 'M10', 'M12', 'http:M1', ...r8AcceptedSamples].sort();
 const acceptedCellIds = [
+  ...r8AcceptedCells,
   'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno', 'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio',
   'confaz--convenio-icms--grande', 'dou--decreto--pequeno', 'dou--resolucao--grande',
   'confaz--ajuste-sinief--grande', 'confaz--ajuste-sinief--pequeno', 'confaz--convenio-icms--pequeno', 'confaz--protocolo-icms--pequeno',
@@ -34,7 +37,7 @@ test('E9 matrix and samples baseline are regenerated identical to the committed 
 
 test('E9 motor R3: measured layouts, complete readings and acceptance remain distinct', () => {
   const m = buildMatrix(real);
-  assert.deepEqual(m.cells.filter((c) => c.status === 'covered').map((c) => c.id).sort(), ['confaz--ajuste-sinief--grande', 'confaz--convenio-icms--grande', 'rfb--instrucao-normativa--grande',
+  assert.deepEqual(m.cells.filter((c) => c.status === 'covered').map((c) => c.id).sort(), [...r8AcceptedCells, 'confaz--ajuste-sinief--grande', 'confaz--convenio-icms--grande', 'rfb--instrucao-normativa--grande',
     'rfb--ato-declaratorio-interpretativo--pequeno', 'rfb--instrucao-normativa--medio', 'rfb--instrucao-normativa--pequeno', 'rfb--portaria--pequeno', 'rfb--resolucao--pequeno',
     'rfb--portaria--medio', 'rfb--ato-declaratorio-executivo--pequeno', 'rfb--ato-declaratorio-executivo--medio', 'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--medio', 'sefaz-sp-portal--decreto-consolidado-ricms-2000-artigo--pequeno',
     // manual delivery of 2026-11-19 (M14–M34): covered by layout only — every one of these readings is partial (complete:false)
